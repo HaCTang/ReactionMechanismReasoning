@@ -1,7 +1,7 @@
 # SFT-only results
 
 Qwen3-30B-A3B-Instruct after SFT only (no RL), on FukuyamaBench Set A (78 cases).
-8 samples/case, temperature 0.7, thinking off. The response limit is not recorded in the
+8 samples/case (first greedy, other 7 at temperature 0.7), thinking off for the SFT and GSPO models. The response limit is not recorded in the
 output files; the inference script used 14000 tokens by default.
 
 Exact match, re-scored from the raw outputs on 2026-11-28 with two evaluators
@@ -9,7 +9,7 @@ Exact match, re-scored from the raw outputs on 2026-11-28 with two evaluators
 
 | Model | Original pass@1 / 3 / 5 / 8 | Current pass@1 / 3 / 5 / 8 |
 |---|---|---|
-| Qwen3-30B-A3B-Instruct (base) | 6.9 / 8.6 / 9.0 / 9.0 | 5.8 / 7.4 / 7.7 / 7.7 |
+| Qwen3-30B-A3B (base, via API; see `../README.md`) | 6.9 / 8.6 / 9.0 / 9.0 | 5.8 / 7.4 / 7.7 / 7.7 |
 | **SFT HQ** (paper SFT base) | 4.8 / 8.3 / 9.3 / 10.3 | 3.2 / 5.8 / 6.7 / 7.7 |
 | SFT HQ v2 | 2.4 / 5.4 / 7.7 / 10.3 | 0.8 / 2.5 / 4.2 / 6.4 |
 | SFT HQ → GSPO v6 ep3 (paper) | 8.3 / 12.1 / 13.9 / 15.4 | 6.8 / 9.8 / 10.9 / 11.5 |
