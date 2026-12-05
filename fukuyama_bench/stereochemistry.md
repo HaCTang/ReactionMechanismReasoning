@@ -1,4 +1,4 @@
-# Stereochemistry in 27 FukuyamaBench cases
+# Stereochemistry in 28 FukuyamaBench cases
 
 These notes record proposed corrections relative to commit 3a09d35. The reference drawings were checked in a Chinese translation of Fukuyama's workbook. Case IDs follow this repository. In particular, the IpcBH₂ exercise was matched by its structures and reagents.
 
@@ -6,7 +6,7 @@ These notes record proposed corrections relative to commit 3a09d35. The referenc
 
 Atom numbers refer to a single step in `mapped_rxn.json`. They can change between steps. To test retention, put the four neighbouring atoms in a fixed order and compare the resulting tetrahedral orientations. A change in the SMILES traversal can exchange `@` and `@@`. A change in substituent priority can exchange R and S even when the centre retains its spatial arrangement.
 
-The first data column lists all 52 apparent inversions detected at carbons with the same four neighbours in readable original steps. Two entries may describe a single erroneous intermediate entering and leaving a path. A dash means the issue concerns other information, such as missing geometry or an invalid mapped structure. Original steps C043/6, C053/5 and C083/8 could not be fully compared before repair.
+The first data column lists all 53 apparent inversions detected at carbons with the same four neighbours in readable original steps. Two entries may describe a single erroneous intermediate entering and leaving a path. A dash means the issue concerns other information, such as missing geometry or an invalid mapped structure. Original steps C043/6, C053/5 and C083/8 could not be fully compared before repair. Free H₂ was omitted from the local tetrahedral comparison in C091 only. The molecules remain in the data.
 
 The mapped steps column includes propagated changes. The checkpoint column gives **checkpoint numbers** whose reference product entries change. Each checkpoint may accept alternative steps. The last column refers to the overall reaction, where input includes reagents. The case notes below explain which side of the step was changed.
 
@@ -37,6 +37,7 @@ The mapped steps column includes propagated changes. The checkpoint column gives
 | [C071](mechanisms/C071) | Step 8 C25 | 7, 8 | 4 | target |
 | [C078](mechanisms/C078) | — | 5 | — | target |
 | [C083](mechanisms/C083) | — | 8 | — | target |
+| [C091](mechanisms/C091) | Step 5 C8 | 2, 3, 4, 5, 6, 7, 8 | 1, 2, 3, 4, 5 | target |
 | [C096](mechanisms/C096) | Step 2 C6 | 1, 2, 3, 4, 5, 6, 7, 8 | 1, 2, 3, 4, 5 | input |
 | [C103](mechanisms/C103) | Step 4 C2, C13 | 2, 3, 4, 5, 6 | 2, 3, 4, 5 | target |
 
@@ -56,9 +57,9 @@ Change the product of step 5, both sides of step 6 and the reactant of step 7. C
 
 Where a drawing specifies only relative stereochemistry, the files use one consistent representative. The choice does not establish an enantiomeric excess. In C013 the lactol bond is wavy in the drawing. Omitting the tetrahedral tag records that uncertainty. Exact SMILES comparison can still distinguish an explicitly specified epimer from the unspecified reference.
 
-The changes touch 66 checkpoint entries in 25 cases. No checkpoint groups or scoring rules changed. For a new pathway-only evaluation, regenerate inputs for the following 15 cases because the overall reactants, conditions or target changed.
+The changes touch 71 checkpoint entries in 26 cases. No checkpoint groups or scoring rules changed. For a new pathway-only evaluation, regenerate inputs for the following 16 cases because the overall reactants, conditions or target changed.
 
-A029, A044, B021, B101, B102, C005, C026, C036, C040, C056, C071, C078, C083, C096, C103.
+A029, A044, B021, B101, B102, C005, C026, C036, C040, C056, C071, C078, C083, C091, C096, C103.
 
 Historical predictions and reported scores remain tied to their original data revision. The confidence fields in the mapped records retain the original automatic mapping scores.
 
@@ -68,9 +69,9 @@ Run the checks from the repository root.
 python -m pytest -q eval/test_fukuyama_stereo.py eval/test_matching.py
 ```
 
-For the 174 steps in these 27 cases, the checks compare molecular components across the three JSON files, verify heavy-atom correspondence and compare intact tetrahedral carbons. They also submit the mapped products to the current evaluator in both default and strict modes. The revised references match all 114 checkpoints in each mode. This tests agreement between files and the evaluator. It does not measure model accuracy.
+For the 182 steps in these 28 cases, the checks compare molecular components across the three JSON files, verify heavy-atom correspondence and compare intact tetrahedral carbons. They also submit the mapped products to the current evaluator in both default and strict modes. The revised references match all 119 checkpoints in each mode. This tests agreement between files and the evaluator. It does not measure model accuracy.
 
-A separate local comparison using RDKit and Open Babel agreed at all 359 comparable step/centre occurrences in the revised records, including assignments and omissions. This comparison cannot determine which absolute configuration a drawing intended. Inversions at sites undergoing substitution require case-specific interpretation.
+A separate local comparison using RDKit and Open Babel agreed at all 392 comparable step/centre occurrences in the revised records, including assignments and omissions. This comparison cannot determine which absolute configuration a drawing intended. Inversions at sites undergoing substitution require case-specific interpretation.
 
 ## Case notes
 
@@ -173,6 +174,10 @@ Retain C5 as the adjacent imine becomes an aldehyde. The drawing places OAc towa
 ### C083 · Dehydration to a cyclohexenone
 
 Distinguish the saturated and unsaturated paths around the ring before comparing C7. The quaternary centre retains its neighbours. Keep the stepwise scoring product and align the overall product with it. In the map, C18 and C19 are CH2 and C22=C23 has one H at each end. Retain the benzyl ether connectivity of the input and stepwise record.
+
+### C091 · Reductive opening of the N–O bridge (proposed)
+
+The step 5 C8 inversion occurs without a change to its neighbours. For the proposed absolute assignment, follow the drawing with both hydroxymethyl groups and the amine on one face and Ph and Me on the other. Trace those centres back through cyclization. Please verify the absolute orientation against your edition. This change is isolated in its own commit.
 
 ### C096 · Carbene cyclopropanation
 

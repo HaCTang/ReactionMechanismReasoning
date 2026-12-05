@@ -13,7 +13,7 @@ import run_infer_pathway as inference
 ROOT = Path(__file__).resolve().parents[1] / "fukuyama_bench" / "mechanisms"
 CASES = """
 A029 A044 B017 B021 B057 B101 B102 B103 C003 C005 C013 C015 C025 C026
-C030 C036 C040 C043 C048 C053 C056 C070 C071 C078 C083 C096 C103
+C030 C036 C040 C043 C048 C053 C056 C070 C071 C078 C083 C091 C096 C103
 """.split()
 
 
