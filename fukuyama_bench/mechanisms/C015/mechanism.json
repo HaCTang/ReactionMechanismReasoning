@@ -128,7 +128,7 @@
             ],
             "products": [
                 {
-                    "smiles": "[H][C@@]12CCC(=O)[C@]1([H])[C@@]3(C)O[C@@H]2C(=O)C34CC4",
+                    "smiles": "[H][C@@]12CCC(=O)[C@]1([H])[C@]3(C)O[C@H]2C(=O)C34CC4",
                     "label": "intermediate",
                     "electron_number": 80,
                     "charge": 0
@@ -139,7 +139,7 @@
             "mechanism_id": "4",
             "reactants": [
                 {
-                    "smiles": "[H][C@@]12CCC(=O)[C@]1([H])[C@@]3(C)O[C@@H]2C(=O)C34CC4",
+                    "smiles": "[H][C@@]12CCC(=O)[C@]1([H])[C@]3(C)O[C@H]2C(=O)C34CC4",
                     "label": "intermediate",
                     "electron_number": 80,
                     "charge": 0
@@ -153,7 +153,7 @@
             ],
             "products": [
                 {
-                    "smiles": "[H][C@@]12CCC([C@@]1([C@]3(O[C@@H]2[C](C34CC4)O[Sm](I)I)C)[H])=O",
+                    "smiles": "[H][C@@]12CCC([C@@]1([C@@]3(O[C@H]2[C](C34CC4)O[Sm](I)I)C)[H])=O",
                     "label": "intermediate",
                     "electron_number": 100,
                     "charge": 0
@@ -164,7 +164,7 @@
             "mechanism_id": "5",
             "reactants": [
                 {
-                    "smiles": "[H][C@@]12CCC([C@@]1([C@]3(O[C@@H]2[C](C34CC4)O[Sm](I)I)C)[H])=O",
+                    "smiles": "[H][C@@]12CCC([C@@]1([C@@]3(O[C@H]2[C](C34CC4)O[Sm](I)I)C)[H])=O",
                     "label": "intermediate",
                     "electron_number": 100,
                     "charge": 0
@@ -172,7 +172,7 @@
             ],
             "products": [
                 {
-                    "smiles": "[H][C@@]1(C=C(C23CC3)O[Sm](I)I)CCC([C@@]1([C@]2([O])C)[H])=O",
+                    "smiles": "[H][C@@]1(C=C(C23CC3)O[Sm](I)I)CCC([C@@]1([C@@]2([O])C)[H])=O",
                     "label": "intermediate",
                     "electron_number": 100,
                     "charge": 0
@@ -183,7 +183,7 @@
             "mechanism_id": "6",
             "reactants": [
                 {
-                    "smiles": "[H][C@@]1(C=C(C23CC3)O[Sm](I)I)CCC([C@@]1([C@]2([O])C)[H])=O",
+                    "smiles": "[H][C@@]1(C=C(C23CC3)O[Sm](I)I)CCC([C@@]1([C@@]2([O])C)[H])=O",
                     "label": "intermediate",
                     "electron_number": 100,
                     "charge": 0
@@ -197,7 +197,7 @@
             ],
             "products": [
                 {
-                    "smiles": "[H][C@@]1(C=C(C23CC3)O[Sm](I)I)CCC([C@@]1([C@]2(O[Sm](I)I)C)[H])=O",
+                    "smiles": "[H][C@@]1(C=C(C23CC3)O[Sm](I)I)CCC([C@@]1([C@@]2(O[Sm](I)I)C)[H])=O",
                     "label": "intermediate",
                     "electron_number": 120,
                     "charge": 0
@@ -208,7 +208,7 @@
             "mechanism_id": "7",
             "reactants": [
                 {
-                    "smiles": "[H][C@@]1(C=C(C23CC3)O[Sm](I)I)CCC([C@@]1([C@]2(O[Sm](I)I)C)[H])=O",
+                    "smiles": "[H][C@@]1(C=C(C23CC3)O[Sm](I)I)CCC([C@@]1([C@@]2(O[Sm](I)I)C)[H])=O",
                     "label": "intermediate",
                     "electron_number": 120,
                     "charge": 0

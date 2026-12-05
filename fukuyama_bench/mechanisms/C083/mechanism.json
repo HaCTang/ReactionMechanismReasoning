@@ -54,7 +54,7 @@
             ],
             "products": [
                 {
-                    "smiles": "COc1ccc([C@@]2(CCOCc3ccccc3)C=CC(=O)CC2)cc1OC",
+                    "smiles": "COc1ccc([C@]2(CCOCc3ccccc3)C=CC(=O)CC2)cc1OC",
                     "label": "product",
                     "electron_number": 142,
                     "charge": 0
