@@ -40,9 +40,9 @@
             ],
             "products": [
                 {
-                    "smiles": "O=C(O)C1=C2Nc3ccccc3[C@@]23CCN(Cc2ccccc2)[C@H]3C[C@H]1c1ccco1",
+                    "smiles": "COC(=O)C1=C2Nc3ccccc3[C@@]23CCN(Cc2ccccc2)[C@H]3C[C@H]1c1ccco1",
                     "label": "None",
-                    "electron_number": 156,
+                    "electron_number": 162,
                     "charge": 0
                 }
             ]
@@ -205,7 +205,7 @@
             ],
             "products": [
                 {
-                    "smiles": "COC(C([C@H](c1ccco1)C[C@@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O",
+                    "smiles": "COC(C([C@H](c1ccco1)C[C@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O",
                     "label": "intermediate",
                     "electron_number": 162,
                     "charge": 1
@@ -216,7 +216,7 @@
             "mechanism_id": "8",
             "reactants": [
                 {
-                    "smiles": "COC(C([C@H](c1ccco1)C[C@@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O",
+                    "smiles": "COC(C([C@H](c1ccco1)C[C@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O",
                     "label": "intermediate",
                     "electron_number": 162,
                     "charge": 1

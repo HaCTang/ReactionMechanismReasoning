@@ -66,7 +66,7 @@
             ],
             "products": [
                 {
-                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@H](O)[C@]12O[C@@H]2C=CO1",
+                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@@H](O)[C@@]12O[C@H]2C=CO1",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 0
@@ -83,7 +83,7 @@
             "mechanism_id": "2",
             "reactants": [
                 {
-                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@H](O)[C@]12O[C@@H]2C=CO1",
+                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@@H](O)[C@@]12O[C@H]2C=CO1",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 0
@@ -97,7 +97,7 @@
             ],
             "products": [
                 {
-                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@H](O)[C@]12[OH+][C@@H]2C=CO1",
+                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@@H](O)[C@@]12[OH+][C@H]2C=CO1",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 1
@@ -108,7 +108,7 @@
             "mechanism_id": "3",
             "reactants": [
                 {
-                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@H](O)[C@]12[OH+][C@@H]2C=CO1",
+                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@@H](O)[C@@]12[OH+][C@H]2C=CO1",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 1
@@ -116,7 +116,7 @@
             ],
             "products": [
                 {
-                    "smiles": "COCCOCOC/C=C/C=C/C([C@H](O)C(/C=C\\C=O)=O)(C)C",
+                    "smiles": "COCCOCOC/C=C/C=C/C([C@@H](O)C(/C=C\\C=O)=O)(C)C",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 0
@@ -133,7 +133,7 @@
             "mechanism_id": "4",
             "reactants": [
                 {
-                    "smiles": "COCCOCOC/C=C/C=C/C([C@H](O)C(/C=C\\C=O)=O)(C)C",
+                    "smiles": "COCCOCOC/C=C/C=C/C([C@@H](O)C(/C=C\\C=O)=O)(C)C",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 0
@@ -141,7 +141,7 @@
             ],
             "products": [
                 {
-                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@@H]1C(=O)C=C[C@@H](O)O1",
+                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@@H]1C(=O)C=C[CH](O)O1",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 0
@@ -152,7 +152,7 @@
             "mechanism_id": "5",
             "reactants": [
                 {
-                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@@H]1C(=O)C=C[C@@H](O)O1",
+                    "smiles": "COCCOCOC/C=C/C=C/C(C)(C)[C@@H]1C(=O)C=C[CH](O)O1",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 0
@@ -160,7 +160,7 @@
             ],
             "products": [
                 {
-                    "smiles": "CC1(C)[C@]2([H])C=C[C@H](COCOCCOC)[C@@](C(O)OC31)([H])[C@]2([H])C3=O",
+                    "smiles": "CC1(C)[C@]2([H])C=C[C@H](COCOCCOC)[C@@](C(O)O[C@@H]31)([H])[C@]2([H])C3=O",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 0
@@ -171,7 +171,7 @@
             "mechanism_id": "6",
             "reactants": [
                 {
-                    "smiles": "CC1(C)[C@]2([H])C=C[C@H](COCOCCOC)[C@@](C(O)OC31)([H])[C@]2([H])C3=O",
+                    "smiles": "CC1(C)[C@]2([H])C=C[C@H](COCOCCOC)[C@@](C(O)O[C@@H]31)([H])[C@]2([H])C3=O",
                     "label": "intermediate",
                     "electron_number": 130,
                     "charge": 0

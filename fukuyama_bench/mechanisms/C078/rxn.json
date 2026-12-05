@@ -18,7 +18,7 @@
         },
         {
             "step": "5",
-            "rxn_smiles": "CC(C)=CCC=C(C)[C@H]1[C@@H]2OC(C)(C)O[C@@H]2CC[C@]1(OC(C)=O)C=NC1CCCCC1.O>>CC(=O)OC1(C=O)CC[C@H]2OC(C)(C)O[C@H]2[C@@H]1C(C)=CCC=C(C)C.NC1CCCCC1"
+            "rxn_smiles": "CC(C)=CCC=C(C)[C@H]1[C@@H]2OC(C)(C)O[C@@H]2CC[C@]1(OC(C)=O)C=NC1CCCCC1.O>>CC(=O)O[C@]1(C=O)CC[C@H]2OC(C)(C)O[C@H]2[C@@H]1C(C)=CCC=C(C)C.NC1CCCCC1"
         }
     ]
 }

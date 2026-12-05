@@ -2,35 +2,35 @@
     "mechanism_rxn": [
         {
             "step": "1",
-            "rxn_smiles": "[H][C@]12O[C@@]1(C)CC[C@]2(C=C)OC.[C-]1=CC=CC=C1>>CO[C@@]1(C=C)CC[C@](C)([O-])[C]1.c1ccccc1"
+            "rxn_smiles": "[H][C@]12O[C@@]1(C)CC[C@@]2(C=C)OC.[C-]1=CC=CC=C1>>CO[C@]1(C=C)CC[C@](C)([O-])[C]1.c1ccccc1"
         },
         {
             "step": "2",
-            "rxn_smiles": "CO[C@@]1(C=C)CC[C@](C)([O-])[C]1>>[O-][C@]1(C)CC[C@]2(OC)[C@@]13C[C@H]23"
+            "rxn_smiles": "CO[C@]1(C=C)CC[C@](C)([O-])[C]1>>[O-][C@@]1(C)CC[C@@]2(OC)[C@@]13C[C@H]23"
         },
         {
             "step": "3",
-            "rxn_smiles": "[O-][C@]1(C)CC[C@]2(OC)[C@@]13C[C@H]23.[OH3+]>>O[C@]1(C)CC[C@]2(OC)[C@@]13C[C@H]23.O"
+            "rxn_smiles": "[O-][C@@]1(C)CC[C@@]2(OC)[C@@]13C[C@H]23.[OH3+]>>O[C@@]1(C)CC[C@@]2(OC)[C@@]13C[C@H]23.O"
         },
         {
             "step": "4",
-            "rxn_smiles": "O[C@]1(C)CC[C@]2(OC)[C@@]13C[C@H]23.[H+]>>C[O+]=C1CCC(C)(O)C12CC2"
+            "rxn_smiles": "O[C@@]1(C)CC[C@@]2(OC)[C@@]13C[C@H]23.[H+]>>C[O+]=C1CC[C@](C)(O)C12CC2"
         },
         {
             "step": "5",
-            "rxn_smiles": "C[O+]=C1CCC(C)(O)C12CC2.O>>COC1([OH2+])CCC(O)(C12CC2)C"
+            "rxn_smiles": "C[O+]=C1CC[C@](C)(O)C12CC2.O>>COC1([OH2+])CC[C@](O)(C12CC2)C"
         },
         {
             "step": "6",
-            "rxn_smiles": "COC1([OH2+])CCC(O)(C12CC2)C>>O=C1CCC(C12CC2)(C)O.CO.[H+]"
+            "rxn_smiles": "COC1([OH2+])CC[C@](O)(C12CC2)C>>O=C1CC[C@](C12CC2)(C)O.CO.[H+]"
         },
         {
             "step": "7",
-            "rxn_smiles": "O=C1CCC(C12CC2)(C)O.[H+]>>O=C1CCC(C)([OH2+])C12CC2"
+            "rxn_smiles": "O=C1CC[C@](C12CC2)(C)O.[H+]>>O=C1CC[C@](C)([OH2+])C12CC2"
         },
         {
             "step": "8",
-            "rxn_smiles": "O=C1CCC(C)([OH2+])C12CC2>>O=C1CC[C+](C)C12CC2.O"
+            "rxn_smiles": "O=C1CC[C@](C)([OH2+])C12CC2>>O=C1CC[C+](C)C12CC2.O"
         },
         {
             "step": "9",

@@ -15,4 +15,7 @@ Each case directory contains:
 - `mapped_rxn.json` — atom-mapped step SMILES
 - `ckpt.txt` — key intermediate checkpoints
 
+See the [stereochemistry notes](stereochemistry.md) for case-by-case reference
+corrections, affected checkpoints and changes to pathway-only inputs.
+
 Construction scripts: `build/`. Images are omitted from git.

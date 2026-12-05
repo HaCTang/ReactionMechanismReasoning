@@ -86,7 +86,7 @@
             ],
             "products": [
                 {
-                    "smiles": "[H][C@]12CC(C)(C)C[C@@]1([H])[C](C)[C@@H](CCC#C)C2",
+                    "smiles": "[H][C@]12CC(C)(C)C[C@@]1([H])[C](C)[C@H](CCC#C)C2",
                     "label": "intermediate",
                     "electron_number": 83,
                     "charge": 0
@@ -97,7 +97,7 @@
             "mechanism_id": "3",
             "reactants": [
                 {
-                    "smiles": "[H][C@]12CC(C)(C)C[C@@]1([H])[C](C)[C@@H](CCC#C)C2",
+                    "smiles": "[H][C@]12CC(C)(C)C[C@@]1([H])[C](C)[C@H](CCC#C)C2",
                     "label": "intermediate",
                     "electron_number": 83,
                     "charge": 0

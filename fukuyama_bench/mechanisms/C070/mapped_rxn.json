@@ -26,20 +26,20 @@
         },
         {
             "step": "5",
-            "rxn_smiles": "O1C(C)=[O+]C[C@H]1C(O)[C@@H]2C[O+]=C(C)O2.[Cl-].[Cl-]>>CC(=O)O[C@H](CCl)C(O)[C@@H](CCl)OC(=O)C",
-            "mapped_rxn": "[CH3:1][C:2]1=[O+:3][CH2:6][C@@H:5]([CH:8]([OH:9])[C@@H:10]2[CH2:11][O+:16]=[C:14]([CH3:15])[O:13]2)[O:4]1.[Cl-:7].[Cl-:12]>>[CH3:1][C:2](=[O:3])[O:4][C@H:5]([CH2:6][Cl:7])[CH:8]([OH:9])[C@@H:10]([CH2:11][Cl:12])[O:13][C:14]([CH3:15])=[O:16]",
+            "rxn_smiles": "O1C(C)=[O+]C[C@H]1C(O)[C@@H]2C[O+]=C(C)O2.[Cl-].[Cl-]>>CC(=O)O[C@@H](CCl)C(O)[C@H](CCl)OC(=O)C",
+            "mapped_rxn": "[CH3:1][C:2]1=[O+:3][CH2:6][C@@H:5]([CH:8]([OH:9])[C@@H:10]2[CH2:11][O+:16]=[C:14]([CH3:15])[O:13]2)[O:4]1.[Cl-:7].[Cl-:12]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]([CH2:6][Cl:7])[CH:8]([OH:9])[C@H:10]([CH2:11][Cl:12])[O:13][C:14]([CH3:15])=[O:16]",
             "confidence": 0.44757394236515813
         },
         {
             "step": "6",
-            "rxn_smiles": "CC(=O)O[C@H](CCl)C(O)[C@@H](CCl)OC(=O)C.[O-]C.[O-]C>>[O-][C@H](CCl)C(O)[C@@H](CCl)[O-].CC(=O)OC.CC(=O)OC",
-            "mapped_rxn": "[C:3]([CH3:4])(=[O:5])[O:11][C@H:12]([CH2:13][Cl:14])[CH:15]([OH:16])[C@H:17]([O:18][C:8]([CH3:9])=[O:10])[CH2:19][Cl:20].[CH3:6][O-:7].[CH3:1][O-:2]>>[CH3:1][O:2][C:3]([CH3:4])=[O:5].[CH3:6][O:7][C:8]([CH3:9])=[O:10].[O-:11][C@H:12]([CH2:13][Cl:14])[CH:15]([OH:16])[C@H:17]([O-:18])[CH2:19][Cl:20]",
+            "rxn_smiles": "CC(=O)O[C@@H](CCl)C(O)[C@H](CCl)OC(=O)C.[O-]C.[O-]C>>[O-][C@@H](CCl)C(O)[C@H](CCl)[O-].CC(=O)OC.CC(=O)OC",
+            "mapped_rxn": "[C:3]([CH3:4])(=[O:5])[O:11][C@@H:12]([CH2:13][Cl:14])[CH:15]([OH:16])[C@@H:17]([O:18][C:8]([CH3:9])=[O:10])[CH2:19][Cl:20].[CH3:6][O-:7].[CH3:1][O-:2]>>[CH3:1][O:2][C:3]([CH3:4])=[O:5].[CH3:6][O:7][C:8]([CH3:9])=[O:10].[O-:11][C@@H:12]([CH2:13][Cl:14])[CH:15]([OH:16])[C@@H:17]([O-:18])[CH2:19][Cl:20]",
             "confidence": 0.21585004013204995
         },
         {
             "step": "7",
-            "rxn_smiles": "[O-][C@H](CCl)C(O)[C@@H](CCl)[O-]>>OC([C@@H]1CO1)[C@@H]1CO1.[Cl-].[Cl-]",
-            "mapped_rxn": "[OH:1][CH:2]([C@@H:3]([CH2:4][Cl:10])[O-:5])[C@@H:6]([CH2:7][Cl:9])[O-:8]>>[OH:1][CH:2]([C@@H:3]1[CH2:4][O:5]1)[C@@H:6]1[CH2:7][O:8]1.[Cl-:9].[Cl-:10]",
+            "rxn_smiles": "[O-][C@@H](CCl)C(O)[C@H](CCl)[O-]>>OC([C@@H]1CO1)[C@@H]1CO1.[Cl-].[Cl-]",
+            "mapped_rxn": "[OH:1][CH:2]([C@H:3]([CH2:4][Cl:10])[O-:5])[C@H:6]([CH2:7][Cl:9])[O-:8]>>[OH:1][CH:2]([C@@H:3]1[CH2:4][O:5]1)[C@@H:6]1[CH2:7][O:8]1.[Cl-:9].[Cl-:10]",
             "confidence": 0.4282054034752495
         }
     ]
