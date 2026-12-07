@@ -98,7 +98,7 @@
             ],
             "products": [
                 {
-                    "smiles": "C[Si](C)(C)OC(CCc1ccccc1)[OH+][C@@H](CCc1ccccc1)[C@@H](C=C)[Si](C)(C)C",
+                    "smiles": "C[Si](C)(C)OC(CCc1ccccc1)[OH+][C@H](CCc1ccccc1)[C@H](C=C)[Si](C)(C)C",
                     "label": "intermediate",
                     "electron_number": 170,
                     "charge": 1
@@ -109,7 +109,7 @@
             "mechanism_id": "3",
             "reactants": [
                 {
-                    "smiles": "C[Si](C)(C)OC(CCc1ccccc1)[OH+][C@@H](CCc1ccccc1)[C@@H](C=C)[Si](C)(C)C",
+                    "smiles": "C[Si](C)(C)OC(CCc1ccccc1)[OH+][C@H](CCc1ccccc1)[C@H](C=C)[Si](C)(C)C",
                     "label": "intermediate",
                     "electron_number": 170,
                     "charge": 1
@@ -117,7 +117,7 @@
             ],
             "products": [
                 {
-                    "smiles": "C[Si](C)(C)[OH+]C(CCc1ccccc1)O[C@@H](CCc1ccccc1)[C@@H](C=C)[Si](C)(C)C",
+                    "smiles": "C[Si](C)(C)[OH+]C(CCc1ccccc1)O[C@H](CCc1ccccc1)[C@H](C=C)[Si](C)(C)C",
                     "label": "intermediate",
                     "electron_number": 170,
                     "charge": 1
@@ -128,7 +128,7 @@
             "mechanism_id": "4",
             "reactants": [
                 {
-                    "smiles": "C[Si](C)(C)[OH+]C(CCc1ccccc1)O[C@@H](CCc1ccccc1)[C@@H](C=C)[Si](C)(C)C",
+                    "smiles": "C[Si](C)(C)[OH+]C(CCc1ccccc1)O[C@H](CCc1ccccc1)[C@H](C=C)[Si](C)(C)C",
                     "label": "intermediate",
                     "electron_number": 170,
                     "charge": 1

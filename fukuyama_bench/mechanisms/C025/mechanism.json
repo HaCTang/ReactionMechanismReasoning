@@ -56,7 +56,7 @@
             ],
             "products": [
                 {
-                    "smiles": "CO[C@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@@H](OC(C)=O)C(C[Hg]Cl)=[O+]1",
+                    "smiles": "CO[C@@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@H](OC(C)=O)C(C[Hg]Cl)=[O+]1",
                     "label": "intermediate",
                     "electron_number": 162,
                     "charge": 1
@@ -73,7 +73,7 @@
             "mechanism_id": "2",
             "reactants": [
                 {
-                    "smiles": "CO[C@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@@H](OC(C)=O)C(C[Hg]Cl)=[O+]1",
+                    "smiles": "CO[C@@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@H](OC(C)=O)C(C[Hg]Cl)=[O+]1",
                     "label": "intermediate",
                     "electron_number": 162,
                     "charge": 1
@@ -87,7 +87,7 @@
             ],
             "products": [
                 {
-                    "smiles": "CO[C@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@@H](OC(C)=O)[C@@](C[Hg]Cl)([OH2+])O1",
+                    "smiles": "CO[C@@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@H](OC(C)=O)[C@@](C[Hg]Cl)([OH2+])O1",
                     "label": "intermediate",
                     "electron_number": 170,
                     "charge": 1
@@ -98,7 +98,7 @@
             "mechanism_id": "3",
             "reactants": [
                 {
-                    "smiles": "CO[C@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@@H](OC(C)=O)[C@@](C[Hg]Cl)([OH2+])O1",
+                    "smiles": "CO[C@@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@H](OC(C)=O)[C@@](C[Hg]Cl)([OH2+])O1",
                     "label": "intermediate",
                     "electron_number": 170,
                     "charge": 1
@@ -106,7 +106,7 @@
             ],
             "products": [
                 {
-                    "smiles": "CO[C@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@@H](OC(C)=O)[C@@](C[Hg]Cl)(O)O1",
+                    "smiles": "CO[C@@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@H](OC(C)=O)[C@@](C[Hg]Cl)(O)O1",
                     "label": "intermediate",
                     "electron_number": 170,
                     "charge": 0
@@ -123,7 +123,7 @@
             "mechanism_id": "4",
             "reactants": [
                 {
-                    "smiles": "CO[C@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@@H](OC(C)=O)[C@@](C[Hg]Cl)(O)O1",
+                    "smiles": "CO[C@@H]1[C@H](OCc2ccccc2)[C@@H](OCc2ccccc2)[C@H](OC(C)=O)[C@@](C[Hg]Cl)(O)O1",
                     "label": "intermediate",
                     "electron_number": 170,
                     "charge": 0
@@ -131,7 +131,7 @@
             ],
             "products": [
                 {
-                    "smiles": "[H]C(=O)[C@H](OCc1ccccc1)[C@@H](OCc1ccccc1)[C@@H](OC(C)=O)C(=O)C[Hg]Cl",
+                    "smiles": "[H]C(=O)[C@H](OCc1ccccc1)[C@@H](OCc1ccccc1)[C@H](OC(C)=O)C(=O)C[Hg]Cl",
                     "label": "intermediate",
                     "electron_number": 156,
                     "charge": 0
@@ -148,7 +148,7 @@
             "mechanism_id": "5",
             "reactants": [
                 {
-                    "smiles": "[H]C(=O)[C@H](OCc1ccccc1)[C@@H](OCc1ccccc1)[C@@H](OC(C)=O)C(=O)C[Hg]Cl",
+                    "smiles": "[H]C(=O)[C@H](OCc1ccccc1)[C@@H](OCc1ccccc1)[C@H](OC(C)=O)C(=O)C[Hg]Cl",
                     "label": "intermediate",
                     "electron_number": 156,
                     "charge": 0
@@ -156,7 +156,7 @@
             ],
             "products": [
                 {
-                    "smiles": "[H]C(=O)[C@H](OCc1ccccc1)[C@@H](OCc1ccccc1)[C@@H](OC(C)=O)C(=C)O[Hg]Cl",
+                    "smiles": "[H]C(=O)[C@H](OCc1ccccc1)[C@@H](OCc1ccccc1)[C@H](OC(C)=O)C(=C)O[Hg]Cl",
                     "label": "intermediate",
                     "electron_number": 156,
                     "charge": 0
@@ -167,7 +167,7 @@
             "mechanism_id": "6",
             "reactants": [
                 {
-                    "smiles": "[H]C(=O)[C@H](OCc1ccccc1)[C@@H](OCc1ccccc1)[C@@H](OC(C)=O)C(=C)O[Hg]Cl",
+                    "smiles": "[H]C(=O)[C@H](OCc1ccccc1)[C@@H](OCc1ccccc1)[C@H](OC(C)=O)C(=C)O[Hg]Cl",
                     "label": "intermediate",
                     "electron_number": 156,
                     "charge": 0

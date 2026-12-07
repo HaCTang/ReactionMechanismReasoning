@@ -26,11 +26,11 @@
         },
         {
             "step": "7",
-            "rxn_smiles": "COC(C1C2=C(CC[N+](Cc3ccccc3)=CCC1c4ccco4)c5ccccc5N2)=O>>COC(C([C@H](c1ccco1)C[C@@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O"
+            "rxn_smiles": "COC(C1C2=C(CC[N+](Cc3ccccc3)=CCC1c4ccco4)c5ccccc5N2)=O>>COC(C([C@H](c1ccco1)C[C@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O"
         },
         {
             "step": "8",
-            "rxn_smiles": "COC(C([C@H](c1ccco1)C[C@@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O>>COC(=O)C1=C2Nc3ccccc3[C@@]23CCN(Cc2ccccc2)[C@H]3C[C@H]1c1ccco1.[H+]"
+            "rxn_smiles": "COC(C([C@H](c1ccco1)C[C@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O>>COC(=O)C1=C2Nc3ccccc3[C@@]23CCN(Cc2ccccc2)[C@H]3C[C@H]1c1ccco1.[H+]"
         }
     ]
 }

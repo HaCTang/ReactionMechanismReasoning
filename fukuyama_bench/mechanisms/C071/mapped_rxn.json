@@ -38,14 +38,14 @@
         },
         {
             "step": "7",
-            "rxn_smiles": "COC(C1C2=C(CC[N+](Cc3ccccc3)=CCC1c4ccco4)c5ccccc5N2)=O>>COC(C([C@H](c1ccco1)C[C@@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O",
-            "mapped_rxn": "[CH3:1][O:2][C:3](=[O:4])[CH:5]1[c:6]2[nH:7][c:8]3[cH:9][cH:10][cH:11][cH:12][c:13]3[c:14]2[CH2:15][CH2:16][N+:17]([CH2:18][c:19]2[cH:20][cH:21][cH:22][cH:23][cH:24]2)=[CH:25][CH2:26][CH:27]1[c:28]1[cH:29][cH:30][cH:31][o:32]1>>[CH3:1][O:2][C:3](=[O:4])[CH:5]1[C:6]2=[NH+:7][c:8]3[cH:9][cH:10][cH:11][cH:12][c:13]3[C@@:14]23[CH2:15][CH2:16][N:17]([CH2:18][c:19]2[cH:20][cH:21][cH:22][cH:23][cH:24]2)[C@@H:25]3[CH2:26][C@H:27]1[c:28]1[cH:29][cH:30][cH:31][o:32]1",
+            "rxn_smiles": "COC(C1C2=C(CC[N+](Cc3ccccc3)=CCC1c4ccco4)c5ccccc5N2)=O>>COC(C([C@H](c1ccco1)C[C@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O",
+            "mapped_rxn": "[CH3:1][O:2][C:3](=[O:4])[CH:5]1[c:6]2[nH:7][c:8]3[cH:9][cH:10][cH:11][cH:12][c:13]3[c:14]2[CH2:15][CH2:16][N+:17]([CH2:18][c:19]2[cH:20][cH:21][cH:22][cH:23][cH:24]2)=[CH:25][CH2:26][CH:27]1[c:28]1[cH:29][cH:30][cH:31][o:32]1>>[CH3:1][O:2][C:3](=[O:4])[CH:5]1[C:6]2=[NH+:7][c:8]3[cH:9][cH:10][cH:11][cH:12][c:13]3[C@@:14]23[CH2:15][CH2:16][N:17]([CH2:18][c:19]2[cH:20][cH:21][cH:22][cH:23][cH:24]2)[C@H:25]3[CH2:26][C@H:27]1[c:28]1[cH:29][cH:30][cH:31][o:32]1",
             "confidence": 0.8688331931898915
         },
         {
             "step": "8",
-            "rxn_smiles": "COC(C([C@H](c1ccco1)C[C@@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O>>COC(=O)C1=C2Nc3ccccc3[C@@]23CCN(Cc2ccccc2)[C@H]3C[C@H]1c1ccco1.[H+]",
-            "mapped_rxn": "[CH3:1][O:2][C:3](=[O:4])[CH:5]1[C:6]2=[NH+:7][c:8]3[cH:9][cH:10][cH:11][cH:12][c:13]3[C@@:14]23[CH2:15][CH2:16][N:17]([CH2:18][c:19]2[cH:20][cH:21][cH:22][cH:23][cH:24]2)[C@@H:25]3[CH2:26][C@H:27]1[c:28]1[cH:29][cH:30][cH:31][o:32]1>>[CH3:1][O:2][C:3](=[O:4])[C:5]1=[C:6]2[NH:7][c:8]3[cH:9][cH:10][cH:11][cH:12][c:13]3[C@@:14]23[CH2:15][CH2:16][N:17]([CH2:18][c:19]2[cH:20][cH:21][cH:22][cH:23][cH:24]2)[C@H:25]3[CH2:26][C@H:27]1[c:28]1[cH:29][cH:30][cH:31][o:32]1.[H+:33]",
+            "rxn_smiles": "COC(C([C@H](c1ccco1)C[C@H]23)C4=[NH+]c5ccccc5[C@@]43CCN2Cc6ccccc6)=O>>COC(=O)C1=C2Nc3ccccc3[C@@]23CCN(Cc2ccccc2)[C@H]3C[C@H]1c1ccco1.[H+]",
+            "mapped_rxn": "[CH3:1][O:2][C:3](=[O:4])[CH:5]1[C:6]2=[NH+:7][c:8]3[cH:9][cH:10][cH:11][cH:12][c:13]3[C@@:14]23[CH2:15][CH2:16][N:17]([CH2:18][c:19]2[cH:20][cH:21][cH:22][cH:23][cH:24]2)[C@H:25]3[CH2:26][C@H:27]1[c:28]1[cH:29][cH:30][cH:31][o:32]1>>[CH3:1][O:2][C:3](=[O:4])[C:5]1=[C:6]2[NH:7][c:8]3[cH:9][cH:10][cH:11][cH:12][c:13]3[C@@:14]23[CH2:15][CH2:16][N:17]([CH2:18][c:19]2[cH:20][cH:21][cH:22][cH:23][cH:24]2)[C@H:25]3[CH2:26][C@H:27]1[c:28]1[cH:29][cH:30][cH:31][o:32]1.[H+:33]",
             "confidence": 0.8268222131554874
         }
     ]

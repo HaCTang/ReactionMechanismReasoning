@@ -81,7 +81,7 @@
             ],
             "products": [
                 {
-                    "smiles": "COC(=O)N1[C@@H]2C=C[C@H](C2)[S+]1[O-]",
+                    "smiles": "COC(=O)N1[C@H]2C=C[C@H](C2)[S+]1[O-]",
                     "label": "intermediate",
                     "electron_number": 66,
                     "charge": 0
@@ -92,7 +92,7 @@
             "mechanism_id": "2",
             "reactants": [
                 {
-                    "smiles": "COC(=O)N1[C@@H]2C=C[C@H](C2)[S+]1[O-]",
+                    "smiles": "COC(=O)N1[C@H]2C=C[C@H](C2)[S+]1[O-]",
                     "label": "intermediate",
                     "electron_number": 66,
                     "charge": 0

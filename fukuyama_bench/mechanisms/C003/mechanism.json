@@ -75,7 +75,7 @@
             ],
             "products": [
                 {
-                    "smiles": "Cl[Ti-](Cl)(Cl)(Cl)OC1=C(CC)[C@@H](C)[C@H](CC/C(C)=C/CCc2ccccc2)[C+]1C",
+                    "smiles": "Cl[Ti-](Cl)(Cl)(Cl)OC1=C(CC)[C@H](C)[C@@H](CC/C(C)=C/CCc2ccccc2)[C+]1C",
                     "label": "intermediate",
                     "electron_number": 156,
                     "charge": 0
@@ -86,7 +86,7 @@
             "mechanism_id": "3",
             "reactants": [
                 {
-                    "smiles": "Cl[Ti-](Cl)(Cl)(Cl)OC1=C(CC)[C@@H](C)[C@H](CC/C(C)=C/CCc2ccccc2)[C+]1C",
+                    "smiles": "Cl[Ti-](Cl)(Cl)(Cl)OC1=C(CC)[C@H](C)[C@@H](CC/C(C)=C/CCc2ccccc2)[C+]1C",
                     "label": "intermediate",
                     "electron_number": 156,
                     "charge": 0
@@ -94,7 +94,7 @@
             ],
             "products": [
                 {
-                    "smiles": "Cl[Ti-](Cl)(Cl)(OC1=C([C@H]([C@]2(CC[C@@]3(C4(C=C[CH+]C=C4CC[C@]3([C@]12C)[H])[H])C)[H])C)CC)Cl",
+                    "smiles": "Cl[Ti-](Cl)(Cl)(OC1=C([C@@H]([C@]2(CC[C@]3(C4(C=C[CH+]C=C4CC[C@@]3([C@@]12C)[H])[H])C)[H])C)CC)Cl",
                     "label": "intermediate",
                     "electron_number": 156,
                     "charge": 0
@@ -105,7 +105,7 @@
             "mechanism_id": "4",
             "reactants": [
                 {
-                    "smiles": "Cl[Ti-](Cl)(Cl)(OC1=C([C@H]([C@]2(CC[C@@]3(C4(C=C[CH+]C=C4CC[C@]3([C@]12C)[H])[H])C)[H])C)CC)Cl",
+                    "smiles": "Cl[Ti-](Cl)(Cl)(OC1=C([C@@H]([C@]2(CC[C@]3(C4(C=C[CH+]C=C4CC[C@@]3([C@@]12C)[H])[H])C)[H])C)CC)Cl",
                     "label": "intermediate",
                     "electron_number": 156,
                     "charge": 0
