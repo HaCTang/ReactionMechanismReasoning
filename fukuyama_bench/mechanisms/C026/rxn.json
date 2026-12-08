@@ -10,27 +10,27 @@
         },
         {
             "step": "3",
-            "rxn_smiles": "CC(C)[C@@H]([O-])[C@@H](C)C(=O)c1ccccc1.CC(C)C=O>>CC(C)C([O-])O[C@@H](C(C)C)[C@@H](C)C(=O)c1ccccc1"
+            "rxn_smiles": "CC(C)[C@@H]([O-])[C@@H](C)C(=O)c1ccccc1.CC(C)C=O>>CC(C)C([O-])O[C@H](C(C)C)[C@@H](C)C(=O)c1ccccc1"
         },
         {
             "step": "4",
-            "rxn_smiles": "CC(C)C([O-])O[C@@H](C(C)C)[C@@H](C)C(=O)c1ccccc1>>CC(C)C(=O)O[C@@H](C(C)C)[C@@H](C)[C@@H]([O-])c1ccccc1"
+            "rxn_smiles": "CC(C)C([O-])O[C@H](C(C)C)[C@@H](C)C(=O)c1ccccc1>>CC(C)C(=O)O[C@H](C(C)C)[C@@H](C)[C@H]([O-])c1ccccc1"
         },
         {
             "step": "5",
-            "rxn_smiles": "CC(C)C(=O)O[C@@H](C(C)C)[C@@H](C)[C@@H]([O-])c1ccccc1.[H+]>>CC(C)C(=O)O[C@@H](C(C)C)[C@@H](C)[C@@H](O)c1ccccc1"
+            "rxn_smiles": "CC(C)C(=O)O[C@H](C(C)C)[C@@H](C)[C@H]([O-])c1ccccc1.[H+]>>CC(C)C(=O)O[C@H](C(C)C)[C@@H](C)[C@H](O)c1ccccc1"
         },
         {
             "step": "6",
-            "rxn_smiles": "CC(C)C(=O)O[C@@H](C(C)C)[C@@H](C)[C@@H](O)c1ccccc1.[OH-]>>CC(C)C([O-])(O)O[C@@H](C(C)C)[C@@H](C)[C@@H](O)c1ccccc1"
+            "rxn_smiles": "CC(C)C(=O)O[C@H](C(C)C)[C@@H](C)[C@H](O)c1ccccc1.[OH-]>>CC(C)C([O-])(O)O[C@H](C(C)C)[C@@H](C)[C@H](O)c1ccccc1"
         },
         {
             "step": "7",
-            "rxn_smiles": "CC(C)C([O-])(O)O[C@@H](C(C)C)[C@@H](C)[C@@H](O)c1ccccc1>>CC(C)[C@@H]([O-])[C@@H](C)[C@@H](O)c1ccccc1.CC(C)C(=O)O"
+            "rxn_smiles": "CC(C)C([O-])(O)O[C@H](C(C)C)[C@@H](C)[C@H](O)c1ccccc1>>CC(C)[C@@H]([O-])[C@@H](C)[C@H](O)c1ccccc1.CC(C)C(=O)O"
         },
         {
             "step": "8",
-            "rxn_smiles": "CC(C)[C@@H]([O-])[C@@H](C)[C@@H](O)c1ccccc1.[H+]>>CC(C)[C@@H](O)[C@@H](C)[C@@H](O)c1ccccc1"
+            "rxn_smiles": "CC(C)[C@@H]([O-])[C@@H](C)[C@H](O)c1ccccc1.[H+]>>CC(C)[C@@H](O)[C@@H](C)[C@H](O)c1ccccc1"
         }
     ]
 }

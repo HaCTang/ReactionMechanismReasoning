@@ -26,20 +26,20 @@
         },
         {
             "step": "5",
-            "rxn_smiles": "CCOC(=O)/C=C/[Si](OC/C=C/C=C/C)(c1ccccc1)c1ccccc1>>CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@@H]1C",
-            "mapped_rxn": "[CH3:1][CH2:2][O:3][C:4](=[O:5])/[CH:6]=[CH:7]/[Si:15]([O:14][CH2:13]/[CH:8]=[CH:9]/[CH:10]=[CH:11]/[CH3:12])([c:16]1[cH:17][cH:18][cH:19][cH:20][cH:21]1)[c:22]1[cH:23][cH:24][cH:25][cH:26][cH:27]1>>[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]2[C@H:8]([CH:9]=[CH:10][C@@H:11]1[CH3:12])[CH2:13][O:14][Si:15]2([c:16]1[cH:17][cH:18][cH:19][cH:20][cH:21]1)[c:22]1[cH:23][cH:24][cH:25][cH:26][cH:27]1",
+            "rxn_smiles": "CCOC(=O)/C=C/[Si](OC/C=C/C=C/C)(c1ccccc1)c1ccccc1>>CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@H]1C",
+            "mapped_rxn": "[CH3:1][CH2:2][O:3][C:4](=[O:5])/[CH:6]=[CH:7]/[Si:15]([O:14][CH2:13]/[CH:8]=[CH:9]/[CH:10]=[CH:11]/[CH3:12])([c:16]1[cH:17][cH:18][cH:19][cH:20][cH:21]1)[c:22]1[cH:23][cH:24][cH:25][cH:26][cH:27]1>>[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]2[C@H:8]([CH:9]=[CH:10][C@H:11]1[CH3:12])[CH2:13][O:14][Si:15]2([c:16]1[cH:17][cH:18][cH:19][cH:20][cH:21]1)[c:22]1[cH:23][cH:24][cH:25][cH:26][cH:27]1",
             "confidence": 0.5415153800075726
         },
         {
             "step": "6",
-            "rxn_smiles": "CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@@H]1C.[F-]>>CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@H]1C",
-            "mapped_rxn": "[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]2[C@H:8]([CH:9]=[CH:10][C@@H:11]1[CH3:12])[CH2:13][O:14][Si:15]2([c:16]1[cH:17][cH:18][cH:19][cH:20][cH:21]1)[c:22]1[cH:23][cH:24][cH:25][cH:26][cH:27]1.[F-]>>[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]2[C@H:8]([CH:9]=[CH:10][C@H:11]1[CH3:12])[CH2:13][O:14][Si:15]2([c:16]1[cH:17][cH:18][cH:19][cH:20][cH:21]1)[c:22]1[cH:23][cH:24][cH:25][cH:26][cH:27]1",
+            "rxn_smiles": "CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@H]1C.[F-]>>CCOC(=O)[C@H]1[C@H]([Si](F)(c2ccccc2)c2ccccc2)[C@@H](C[O-])C=C[C@H]1C",
+            "mapped_rxn": "[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]2[C@H:8]([CH:9]=[CH:10][C@H:11]1[CH3:12])[CH2:13][O:14][Si:15]2([c:16]1[cH:17][cH:18][cH:19][cH:20][cH:21]1)[c:22]1[cH:23][cH:24][cH:25][cH:26][cH:27]1.[F-:28]>>[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]([Si:15]([c:16]2[cH:17][cH:18][cH:19][cH:20][cH:21]2)([c:22]2[cH:23][cH:24][cH:25][cH:26][cH:27]2)[F:28])[C@@H:8]([CH2:13][O-:14])[CH:9]=[CH:10][C@H:11]1[CH3:12]",
             "confidence": 0.6179400842934035
         },
         {
             "step": "7",
-            "rxn_smiles": "CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@H]1C.[H+]>>CCOC(=O)[C@H]1[C@H]([Si](F)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C",
-            "mapped_rxn": "[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@@H:7]2[Si:8]([c:10]3[cH:11][cH:12][cH:13][cH:14][cH:15]3)([c:16]3[cH:17][cH:18][cH:19][cH:20][cH:21]3)[O:24][CH2:23][C@H:22]2[CH:25]=[CH:26][C@H:27]1[CH3:28].[H+]>>[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]([Si:8]([F:9])([c:10]2[cH:11][cH:12][cH:13][cH:14][cH:15]2)[c:16]2[cH:17][cH:18][cH:19][cH:20][cH:21]2)[C@@H:22]([CH2:23][OH:24])[CH:25]=[CH:26][C@H:27]1[CH3:28]",
+            "rxn_smiles": "CCOC(=O)[C@H]1[C@H]([Si](F)(c2ccccc2)c2ccccc2)[C@@H](C[O-])C=C[C@H]1C.[H+]>>CCOC(=O)[C@H]1[C@H]([Si](F)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C",
+            "mapped_rxn": "[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]([Si:8]([F:9])([c:10]2[cH:11][cH:12][cH:13][cH:14][cH:15]2)[c:16]2[cH:17][cH:18][cH:19][cH:20][cH:21]2)[C@@H:22]([CH2:23][O-:24])[CH:25]=[CH:26][C@H:27]1[CH3:28].[H+]>>[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]([Si:8]([F:9])([c:10]2[cH:11][cH:12][cH:13][cH:14][cH:15]2)[c:16]2[cH:17][cH:18][cH:19][cH:20][cH:21]2)[C@@H:22]([CH2:23][OH:24])[CH:25]=[CH:26][C@H:27]1[CH3:28]",
             "confidence": 0.5736386086191128
         },
         {
@@ -50,8 +50,8 @@
         },
         {
             "step": "9",
-            "rxn_smiles": "CCOC(=O)[C@H]1[C@H]([Si](OO)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C>>CCOC(=O)[C@H]1[C@H](O[Si](F)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C.[OH-]",
-            "mapped_rxn": "[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]([Si:9]([O:8][OH:30])([c:11]2[cH:12][cH:13][cH:14][cH:15][cH:16]2)[c:17]2[cH:18][cH:19][cH:20][cH:21][cH:22]2)[C@@H:23]([CH2:24][OH:25])[CH:26]=[CH:27][C@H:28]1[CH3:29]>>[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]([O:8][Si:9]([F:10])([c:11]2[cH:12][cH:13][cH:14][cH:15][cH:16]2)[c:17]2[cH:18][cH:19][cH:20][cH:21][cH:22]2)[C@@H:23]([CH2:24][OH:25])[CH:26]=[CH:27][C@H:28]1[CH3:29].[OH-:30]",
+            "rxn_smiles": "CCOC(=O)[C@H]1[C@H]([Si](OO)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C.[F-]>>CCOC(=O)[C@H]1[C@H](O[Si](F)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C.[OH-]",
+            "mapped_rxn": "[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]([Si:9]([O:8][OH:30])([c:11]2[cH:12][cH:13][cH:14][cH:15][cH:16]2)[c:17]2[cH:18][cH:19][cH:20][cH:21][cH:22]2)[C@@H:23]([CH2:24][OH:25])[CH:26]=[CH:27][C@H:28]1[CH3:29].[F-:10]>>[CH3:1][CH2:2][O:3][C:4](=[O:5])[C@H:6]1[C@H:7]([O:8][Si:9]([F:10])([c:11]2[cH:12][cH:13][cH:14][cH:15][cH:16]2)[c:17]2[cH:18][cH:19][cH:20][cH:21][cH:22]2)[C@@H:23]([CH2:24][OH:25])[CH:26]=[CH:27][C@H:28]1[CH3:29].[OH-:30]",
             "confidence": 0.5937761623672534
         },
         {

@@ -13,7 +13,7 @@
             "conditions": [
                 {
                     "role": "reagent",
-                    "text": "CC=C/C=C/CO",
+                    "text": "C/C=C/C=C/CO",
                     "reaction_step": "1"
                 },
                 {
@@ -125,7 +125,7 @@
                     "charge": 1
                 },
                 {
-                    "smiles": "CC=C/C=C/CO",
+                    "smiles": "C/C=C/C=C/CO",
                     "label": "reagent",
                     "electron_number": 40,
                     "charge": 0
@@ -177,7 +177,7 @@
             ],
             "products": [
                 {
-                    "smiles": "C/C=C/C1C2COC3(C(C1C=C(C32)C)=O)OC",
+                    "smiles": "C/C=C/[C@@H]1[C@H]2CO[C@]3(C([C@@H]1C=C([C@H]32)C)=O)OC",
                     "label": "intermediate",
                     "electron_number": 92,
                     "charge": 0
@@ -188,7 +188,7 @@
             "mechanism_id": "6",
             "reactants": [
                 {
-                    "smiles": "C/C=C/C1C2COC3(C(C1C=C(C32)C)=O)OC",
+                    "smiles": "C/C=C/[C@@H]1[C@H]2CO[C@]3(C([C@@H]1C=C([C@H]32)C)=O)OC",
                     "label": "intermediate",
                     "electron_number": 92,
                     "charge": 0

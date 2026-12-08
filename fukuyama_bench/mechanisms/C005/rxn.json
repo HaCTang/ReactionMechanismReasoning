@@ -18,15 +18,15 @@
         },
         {
             "step": "5",
-            "rxn_smiles": "CCOC(=O)/C=C/[Si](OC/C=C/C=C/C)(c1ccccc1)c1ccccc1>>CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@@H]1C"
+            "rxn_smiles": "CCOC(=O)/C=C/[Si](OC/C=C/C=C/C)(c1ccccc1)c1ccccc1>>CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@H]1C"
         },
         {
             "step": "6",
-            "rxn_smiles": "CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@@H]1C.[F-]>>CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@H]1C"
+            "rxn_smiles": "CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@H]1C.[F-]>>CCOC(=O)[C@H]1[C@H]([Si](F)(c2ccccc2)c2ccccc2)[C@@H](C[O-])C=C[C@H]1C"
         },
         {
             "step": "7",
-            "rxn_smiles": "CCOC(=O)[C@H]1[C@@H]2[Si](c3ccccc3)(c3ccccc3)OC[C@H]2C=C[C@H]1C.[H+]>>CCOC(=O)[C@H]1[C@H]([Si](F)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C"
+            "rxn_smiles": "CCOC(=O)[C@H]1[C@H]([Si](F)(c2ccccc2)c2ccccc2)[C@@H](C[O-])C=C[C@H]1C.[H+]>>CCOC(=O)[C@H]1[C@H]([Si](F)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C"
         },
         {
             "step": "8",
@@ -34,7 +34,7 @@
         },
         {
             "step": "9",
-            "rxn_smiles": "CCOC(=O)[C@H]1[C@H]([Si](OO)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C>>CCOC(=O)[C@H]1[C@H](O[Si](F)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C.[OH-]"
+            "rxn_smiles": "CCOC(=O)[C@H]1[C@H]([Si](OO)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C.[F-]>>CCOC(=O)[C@H]1[C@H](O[Si](F)(c2ccccc2)c2ccccc2)[C@@H](CO)C=C[C@H]1C.[OH-]"
         },
         {
             "step": "10",

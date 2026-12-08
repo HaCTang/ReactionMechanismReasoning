@@ -2,20 +2,20 @@
     "mechanism_rxn": [
         {
             "step": "1",
-            "rxn_smiles": "O[C@H](c1ccccc1)[C@@H](O)c1ccccc1.S=C(n1ccnc1)n1ccnc1>>[S-]C(n1ccnc1)([nH+]n1ccnc1)O[C@H](c2ccccc2)[C@@H](O)c3ccccc3",
-            "mapped_rxn": "[OH:1][C@H:2]([c:3]1[cH:4][cH:5][cH:6][cH:7][cH:8]1)[C@@H:9]([OH:10])[c:23]1[cH:24][cH:25][cH:26][cH:27][cH:28]1.[C:11](=[S:12])([n:13]1[cH:14][cH:15][n:16][cH:17]1)[n:18]1[cH:19][cH:20][n:21][cH:22]1>>[OH:1][C@@H:2]([c:3]1[cH:4][cH:5][cH:6][cH:7][cH:8]1)[C@H:9]([O:10][C:11]([S-:12])([n:13]1[cH:14][cH:15][n:16][cH:17]1)[N:18]1[CH:19]=[CH:20][NH+:21]=[CH:22]1)[c:23]1[cH:24][cH:25][cH:26][cH:27][cH:28]1",
+            "rxn_smiles": "O[C@H](c1ccccc1)[C@@H](O)c1ccccc1.S=C(n1ccnc1)n1ccnc1>>[S-]C(n1ccnc1)(n1cc[nH+]c1)O[C@@H](c2ccccc2)[C@H](O)c3ccccc3",
+            "mapped_rxn": "[OH:1][C@H:2]([c:3]1[cH:4][cH:5][cH:6][cH:7][cH:8]1)[C@@H:9]([OH:10])[c:23]1[cH:24][cH:25][cH:26][cH:27][cH:28]1.[C:11](=[S:12])([n:13]1[cH:14][cH:15][n:16][cH:17]1)[n:18]1[cH:19][cH:20][n:21][cH:22]1>>[OH:1][C@H:2]([c:3]1[cH:4][cH:5][cH:6][cH:7][cH:8]1)[C@@H:9]([O:10][C:11]([S-:12])([n:13]1[cH:14][cH:15][n:16][cH:17]1)[N:18]1[CH:19]=[CH:20][NH+:21]=[CH:22]1)[c:23]1[cH:24][cH:25][cH:26][cH:27][cH:28]1",
             "confidence": 0.5255006399488413
         },
         {
             "step": "2",
-            "rxn_smiles": "[S-]C(n1ccnc1)([nH+]n1ccnc1)O[C@H](c2ccccc2)[C@@H](O)c3ccccc3>>S=C(n1ccnc1)O[C@H](c2ccccc2)[C@@H](O)c3ccccc3.c1cn[nH]c1",
-            "mapped_rxn": "[OH:1][C@@H:2]([c:3]1[cH:4][cH:5][cH:6][cH:7][cH:8]1)[C@H:9]([O:10][C:11]([S-:12])([n:13]1[cH:14][cH:15][n:16][cH:17]1)[N:27]1[CH:24]=[CH:25][NH+:26]=[CH:28]1)[c:18]1[cH:19][cH:20][cH:21][cH:22][cH:23]1>>[OH:1][C@@H:2]([c:3]1[cH:4][cH:5][cH:6][cH:7][cH:8]1)[C@H:9]([O:10][C:11](=[S:12])[n:13]1[cH:14][cH:15][n:16][cH:17]1)[c:18]1[cH:19][cH:20][cH:21][cH:22][cH:23]1.[cH:24]1[cH:25][n:26][nH:27][cH:28]1",
+            "rxn_smiles": "[S-]C(n1ccnc1)(n1cc[nH+]c1)O[C@@H](c2ccccc2)[C@H](O)c3ccccc3>>S=C(n1ccnc1)O[C@@H](c2ccccc2)[C@H](O)c3ccccc3.c1cn[nH]c1",
+            "mapped_rxn": "[OH:1][C@H:2]([c:3]1[cH:4][cH:5][cH:6][cH:7][cH:8]1)[C@@H:9]([O:10][C:11]([S-:12])([n:13]1[cH:14][cH:15][n:16][cH:17]1)[N:27]1[CH:24]=[CH:25][NH+:26]=[CH:28]1)[c:18]1[cH:19][cH:20][cH:21][cH:22][cH:23]1>>[OH:1][C@H:2]([c:3]1[cH:4][cH:5][cH:6][cH:7][cH:8]1)[C@@H:9]([O:10][C:11](=[S:12])[n:13]1[cH:14][cH:15][n:16][cH:17]1)[c:18]1[cH:19][cH:20][cH:21][cH:22][cH:23]1.[cH:24]1[cH:25][n:26][nH:27][cH:28]1",
             "confidence": 0.588730067293563
         },
         {
             "step": "3",
-            "rxn_smiles": "S=C(n1ccnc1)O[C@H](c2ccccc2)[C@H](O)c3ccccc3>>[S-]C1(n2cc[nH+]c2)O[C@H](c3ccccc3)[C@H](c4ccccc4)O1",
-            "mapped_rxn": "[S:1]=[C:2]([n:3]1[cH:4][cH:5][n:6][cH:7]1)[O:23][C@@H:16]([C@H:9]([OH:8])[c:10]1[cH:11][cH:12][cH:13][cH:14][cH:15]1)[c:17]1[cH:18][cH:19][cH:20][cH:21][cH:22]1>>[S-:1][C:2]1([N:3]2[CH:4]=[CH:5][NH+:6]=[CH:7]2)[O:8][C@H:9]([c:10]2[cH:11][cH:12][cH:13][cH:14][cH:15]2)[C@H:16]([c:17]2[cH:18][cH:19][cH:20][cH:21][cH:22]2)[O:23]1",
+            "rxn_smiles": "S=C(n1ccnc1)O[C@@H](c2ccccc2)[C@H](O)c3ccccc3>>[S-]C1(n2cc[nH+]c2)O[C@H](c3ccccc3)[C@H](c4ccccc4)O1",
+            "mapped_rxn": "[S:1]=[C:2]([n:3]1[cH:4][cH:5][n:6][cH:7]1)[O:23][C@H:16]([C@H:9]([OH:8])[c:10]1[cH:11][cH:12][cH:13][cH:14][cH:15]1)[c:17]1[cH:18][cH:19][cH:20][cH:21][cH:22]1>>[S-:1][C:2]1([N:3]2[CH:4]=[CH:5][NH+:6]=[CH:7]2)[O:8][C@H:9]([c:10]2[cH:11][cH:12][cH:13][cH:14][cH:15]2)[C@H:16]([c:17]2[cH:18][cH:19][cH:20][cH:21][cH:22]2)[O:23]1",
             "confidence": 0.8404882649017591
         },
         {
