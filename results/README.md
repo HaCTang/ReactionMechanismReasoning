@@ -20,7 +20,7 @@ Exact match pass@1 / 3 / 5 / 8 (%), re-scored on 2026-11-28 from these files
 
 "Current" used the matching rule that also rejected any predicted species outside a step's
 ground-truth products; `--bounded` reproduces it. Under the present default, which ignores such
-extra species, all six rows are unchanged; any-checkpoint pass@1 rises by 0.2 to 1.9 points.
+extra species, all six rows are unchanged; any-checkpoint pass@1 rises by up to 1.9 points.
 
 **Not the same inference setup:** the base outputs came from the SiliconFlow API model
 `Qwen/Qwen3-30B-A3B` (code limit 32768 tokens, thinking not explicitly disabled). The SFT and GSPO
