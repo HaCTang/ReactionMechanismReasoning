@@ -111,9 +111,13 @@ names.
 Checkpoint matching is label-aware: a predicted step matches a ground-truth
 step iff it contains at least the step's *required* species (its
 `intermediate`-labeled products, or `product`-labeled if none, or its
-largest product by heavy-atom count as a last resort) and nothing outside
-the step's full product set. Pass `--strict` to instead require exact
-product-set equality, ignoring labels. See `eval/matching.py`.
+largest product by heavy-atom count as a last resort). Other predicted
+species, such as a starting reactant carried along unchanged, are not
+penalized; the report counts matched checkpoints that have them, and mass and
+charge balance is a separate question from step matching. Pass `--bounded` for
+the earlier rule, which also rejected any species outside the step's full
+product set, or `--strict` to require exact product-set equality, ignoring
+labels. See `eval/matching.py`.
 
 ```bash
 python -m pytest eval/test_matching.py -v

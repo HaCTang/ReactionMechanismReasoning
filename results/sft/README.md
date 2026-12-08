@@ -16,6 +16,10 @@ Exact match, re-scored from the raw outputs on 2026-11-28 with two evaluators
 
 All values are percentages. SFT alone is below the base model on pass@1 with both evaluators.
 
+"Current" used the matching rule that also rejected any predicted species outside a step's
+ground-truth products; `--bounded` reproduces it. Under the present default, which ignores such
+extra species, only SFT HQ v2 changes, to 1.4 / 3.8 / 5.8 / 7.7.
+
 Correction: an earlier version of this file gave SFT HQ as 2.7% pass@1 and 5.1% pass@8, copied from
 the experiment log. Those values do not reproduce from `sft_hq/outputs_A_s8.json`; the cause is unknown.
 
