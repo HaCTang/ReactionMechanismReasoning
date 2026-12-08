@@ -90,6 +90,24 @@ python eval/eval_infer_pathway.py \
   --result_file outputs/eval/pathway/<result>.json
 ```
 
+**Starting reactants in the prompt.** By default (`--starting_reactants all`) the
+prompt lists the step-1 reactants plus the reactants of the reaction scheme
+(`reactions[].reactants` in `mechanism.json`) that they leave out, e.g. the
+benzaldehyde of A020, which the mechanism only consumes in step 2. Reactions
+run in consecutive segments add each segment's missing substrates in turn;
+products of an earlier segment are never added, so no intermediate leaks into
+the prompt. Reagents stay in the conditions text. Added species are written as
+the mechanism draws them, without atom maps (the evaluator strips maps, so
+scoring is unaffected). The rule lives in `eval/starting_reactants.py` and is
+shared with `data_prep/build_training_dataset.py`, so training records that
+have a reaction scheme get the same Starting Reactants. The original prompt
+showed step-1 reactants only,
+which left a later substrate out of 62 of the 319 cases (19%); base, SFT HQ and
+GSPO v6 solve none of them in any of 8 samples. All results under `results/`
+and in the paper used that prompt. Pass `--starting_reactants step1` to
+reproduce them. Runs with the default prompt carry an `allsr` tag in their file
+names.
+
 Checkpoint matching is label-aware: a predicted step matches a ground-truth
 step iff it contains at least the step's *required* species (its
 `intermediate`-labeled products, or `product`-labeled if none, or its

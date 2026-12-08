@@ -16,6 +16,21 @@ from threading import Lock
 from typing import Dict, Optional, List, Tuple
 from datetime import datetime
 
+from starting_reactants import build_starting_reactants
+
+# How the "Starting Reactants" block of the prompt is built.
+#   "all"   - the reactants of mechanism step 1 plus every reactant listed in
+#             mechanism.json "reactions" (the reaction scheme), minus products
+#             of earlier reaction segments. Reagents stay in the conditions text.
+#   "step1" - only the reactants of mechanism step 1 (the original behaviour,
+#             kept so earlier results can be reproduced). Substrates that enter
+#             after step 1 are missing from the prompt in ~19% of cases.
+STARTING_REACTANTS_MODES = ("all", "step1")
+
+# File-name tag of "all" runs, so they never resume from (or get skipped
+# because of) "step1" result files.
+ALL_MODE_TAG = "allsr"
+
 def _env(name: str, default: str = "") -> str:
     return os.environ.get(name, default)
 
@@ -97,7 +112,8 @@ def load_prompts(yaml_path: str) -> Dict[str, str]:
 def load_pathway_data(
     mechanisms_dir: str,
     case_ids: Optional[List[str]] = None,
-    prefix: Optional[str] = None
+    prefix: Optional[str] = None,
+    starting_reactants_mode: str = "all",
 ) -> List[Dict]:
     """
     Load pathway data from the mechanisms directory.
@@ -106,6 +122,7 @@ def load_pathway_data(
         mechanisms_dir: Path to the mechanisms directory
         case_ids: Optional list of case IDs to load (e.g., ['A001', 'C013'])
         prefix: Optional prefix to filter cases (e.g., 'A', 'B', 'C')
+        starting_reactants_mode: "all" or "step1" (see STARTING_REACTANTS_MODES)
     
     Returns:
         List of sample dictionaries with pathway data
@@ -206,10 +223,28 @@ def load_pathway_data(
         if mapped_rxn and ">>" in mapped_rxn:
             mapped_starting_reactants = mapped_rxn.split(">>")[0]
 
+        # What goes into the prompt's Starting Reactants block. Left empty in
+        # "step1" mode so format_user_prompt falls back to the original logic.
+        prompt_starting_reactants = ""
+        added_starting_species: List[Dict] = []
+        if starting_reactants_mode == "all":
+            step1 = mapped_starting_reactants or ".".join(r.get("smiles", "") for r in starting_reactants)
+            prompt_starting_reactants, added_starting_species, unmatched = build_starting_reactants(
+                step1, reactions, mechanism_steps
+            )
+            for species in unmatched:
+                print(f"Warning: {case_id}: scheme reactant {species['smiles']} has no counterpart "
+                      f"in the mechanism, not added to Starting Reactants")
+        elif starting_reactants_mode != "step1":
+            raise ValueError(f"Unknown starting_reactants_mode: {starting_reactants_mode!r}")
+
         samples.append({
             "case_id": case_id,
             "starting_reactants": [r.get("smiles") for r in starting_reactants],
             "mapped_starting_reactants": mapped_starting_reactants,
+            "starting_reactants_mode": starting_reactants_mode,
+            "prompt_starting_reactants": prompt_starting_reactants,
+            "added_starting_species": added_starting_species,
             "starting_reactants_full": starting_reactants,
             "rxn_smiles": rxn_smiles,
             "mapped_rxn": mapped_rxn,
@@ -483,9 +518,10 @@ def format_user_prompt(template: str, sample: Dict) -> str:
     user_prompt = user_prompt.replace("{mapped_rxn}", mapped_rxn)
     user_prompt = user_prompt.replace("{reaction_conditions}", conditions_str)
     
-    # Use atom-mapped starting reactants if available (matches SFT/RL training format)
-    mapped_sr = sample.get("mapped_starting_reactants", "")
-    user_prompt = user_prompt.replace("{starting_reactants}", mapped_sr or rxn_smiles)
+    # "all" mode: step-1 reactants plus missing scheme reactants (built in load_pathway_data).
+    # "step1" mode: atom-mapped step-1 reactants if available (matches SFT/RL training format).
+    starting = sample.get("prompt_starting_reactants") or sample.get("mapped_starting_reactants", "")
+    user_prompt = user_prompt.replace("{starting_reactants}", starting or rxn_smiles)
     if "{conditions}" in user_prompt:
         user_prompt = user_prompt.replace("{conditions}", conditions_str)
     
@@ -558,6 +594,8 @@ def process_single_sample_topk(
     return {
         "case_id": case_id,
         "starting_reactants": sample["starting_reactants"],
+        "starting_reactants_mode": sample.get("starting_reactants_mode", "step1"),
+        "added_starting_species": sample.get("added_starting_species", []),
         "conditions": sample.get("conditions", []),
         "ground_truth_pathway": sample["ground_truth_pathway"],
         "ground_truth_steps": sample["ground_truth_steps"],
@@ -627,6 +665,8 @@ def run_inference_parallel(
                 results[idx] = {
                     "case_id": sample["case_id"],
                     "starting_reactants": sample["starting_reactants"],
+                    "starting_reactants_mode": sample.get("starting_reactants_mode", "step1"),
+                    "added_starting_species": sample.get("added_starting_species", []),
                     "conditions": sample.get("conditions", []),
                     "ground_truth_pathway": sample["ground_truth_pathway"],
                     "ground_truth_steps": sample["ground_truth_steps"],
@@ -936,8 +976,27 @@ def main():
         default=None,
         help="Custom tag for output filename (e.g., 'pathway' or 'knowmol'). Useful to distinguish different vLLM model runs."
     )
+    parser.add_argument(
+        "--starting_reactants",
+        type=str,
+        choices=list(STARTING_REACTANTS_MODES),
+        default="all",
+        help=(
+            "How to build the prompt's Starting Reactants. 'all' (default): step-1 reactants plus "
+            "the reaction-scheme reactants they leave out (products of earlier reaction segments "
+            "excluded). 'step1': step-1 reactants only, the original prompt, which omits substrates "
+            "that enter after step 1; use it to reproduce earlier results. Output files of 'all' "
+            f"runs carry a '{ALL_MODE_TAG}' tag so they never resume from or get skipped because "
+            "of 'step1' results."
+        )
+    )
 
     args = parser.parse_args()
+
+    # Keep result/checkpoint file names of the two prompt variants apart. 'step1'
+    # keeps the original names so earlier runs still resume.
+    if args.starting_reactants == "all":
+        args.tag = f"{args.tag}_{ALL_MODE_TAG}" if args.tag else ALL_MODE_TAG
 
     # Configure vLLM if specified
     if args.vllm_base_url:
@@ -975,7 +1034,25 @@ def main():
             return
         
         print(f"Found {len(error_samples)} error items to retry")
-        
+
+        # Rebuild the retried prompts exactly as the original run built them.
+        # Result files written before the 'all' mode existed are 'step1'.
+        modes = {r.get("starting_reactants_mode", "step1") for r in original_data.get("results", [])}
+        if len(modes) != 1:
+            print(f"Error: result file mixes starting-reactant modes {sorted(modes)}")
+            return
+        retry_mode = modes.pop()
+        print(f"Starting-reactant mode of the original run: {retry_mode}")
+        rebuilt = {
+            s["case_id"]: s
+            for s in load_pathway_data(
+                args.mechanisms_dir,
+                [s["case_id"] for s in error_samples],
+                starting_reactants_mode=retry_mode,
+            )
+        }
+        error_samples = [rebuilt.get(s["case_id"], s) for s in error_samples]
+
         model_name = original_data.get("model")
         if not model_name or model_name not in MODELS_CONFIG:
             print(f"Error: Unknown model '{model_name}' in result file")
@@ -1101,8 +1178,11 @@ def main():
     print(f"Loading pathway data from: {args.mechanisms_dir}")
     if prefix:
         print(f"Filtering by prefix: {prefix}")
-    samples = load_pathway_data(args.mechanisms_dir, args.cases, prefix)
-    print(f"Loaded {len(samples)} cases")
+    samples = load_pathway_data(args.mechanisms_dir, args.cases, prefix, args.starting_reactants)
+    print(f"Loaded {len(samples)} cases (starting reactants: {args.starting_reactants})")
+    if args.starting_reactants == "all":
+        n_added = sum(1 for s in samples if s["added_starting_species"])
+        print(f"  {n_added} cases have species added beyond the step-1 reactants")
     
     if args.limit:
         samples = samples[:args.limit]

@@ -63,8 +63,9 @@ def process_split(dataset, system_prompt: str, template_prompt: str, max_steps: 
             skipped += 1
             continue
 
-        # Starting reactants = reactants of the first step
-        starting_reactants = steps[0]["reactants"]
+        # Starting reactants: precomputed if present (step-1 reactants plus scheme
+        # reactants that enter later; see eval/starting_reactants.py), else step 1.
+        starting_reactants = sample.get("starting_reactants") or steps[0]["reactants"]
 
         # Build ground truth: list of step products for reward computation
         ground_truth_steps = []

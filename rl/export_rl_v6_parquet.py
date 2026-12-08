@@ -39,7 +39,7 @@ def row_to_record(sample: dict, system_prompt: str, template_prompt: str) -> dic
         steps = json.loads(steps)
     if not steps:
         return None
-    starting = steps[0]["reactants"]
+    starting = sample.get("starting_reactants") or steps[0]["reactants"]
     user = template_prompt.replace("{starting_reactants}", starting).replace(
         "{conditions}", sample.get("conditions", "Not specified")
     )
