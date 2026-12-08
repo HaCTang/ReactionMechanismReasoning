@@ -119,8 +119,17 @@ the earlier rule, which also rejected any species outside the step's full
 product set, or `--strict` to require exact product-set equality, ignoring
 labels. See `eval/matching.py`.
 
+The report also checks, separately from matching, whether each predicted step
+conserves atoms (hydrogen included) and charge. A step lists only its products,
+so its reactants are inferred: some subset of the species available at that
+point (the prompt's starting reactants plus earlier products not yet consumed,
+and, without being used up, the reagents the conditions text names, taken from
+`mechanism.json`) must have the same formula and charge as the products. The
+reference pathways pass this check in 1947 of 1997 steps; the rest are steps the
+data itself leaves unbalanced or unparsable. See `eval/balance.py`.
+
 ```bash
-python -m pytest eval/test_matching.py -v
+python -m pytest eval/test_matching.py eval/test_balance.py -v
 ```
 
 Primary metric: unbiased exact-match **pass@1**.

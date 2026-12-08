@@ -30,6 +30,13 @@ Label-aware matching (see matching.py):
 - --bounded restores the previous rule R subset-or-equal P subset-or-equal G,
   for comparison with earlier results.
 - --strict disables label logic and instead requires P == G exactly.
+
+Balance check (see balance.py), reported separately from matching:
+- Every predicted step is checked for atom (hydrogen included) and charge
+  conservation. Its reactants are inferred from the species available at
+  that point: the prompt's starting reactants plus unconsumed earlier
+  products, and the reagents the conditions text names (taken from
+  mechanism.json, never used up).
 """
 
 import os
@@ -41,6 +48,7 @@ import math
 from typing import Dict, Optional, List, Tuple
 from datetime import datetime
 
+from balance import check_pathway_balance, external_reagents
 from matching import canonicalize_smiles_set, match_step
 
 
@@ -269,6 +277,25 @@ def load_mechanism_labels(mechanisms_dir: str, case_id: str) -> Optional[Dict[st
             for p in step.get("products", [])
         ]
     return result
+
+
+def load_mechanism_reagents(mechanisms_dir: str, case_id: str) -> List[str]:
+    """Reagents of a case that the prompt names only in the conditions text,
+    for the balance check (see balance.external_reagents)."""
+    mechanism_path = os.path.join(mechanisms_dir, case_id, "mechanism.json")
+    if not os.path.exists(mechanism_path):
+        return []
+    with open(mechanism_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+    return external_reagents(data.get("mechanism", []))
+
+
+def prompt_species(item: Dict) -> List[str]:
+    """Species the prompt's Starting Reactants listed: step-1 reactants plus,
+    for runs with the full starting reactants, the species added to them."""
+    species = list(item.get("starting_reactants", []))
+    species += [a["smiles"] for a in item.get("added_starting_species", []) if a.get("smiles")]
+    return species
 
 
 def get_step_products_with_labels(
@@ -629,6 +656,12 @@ def evaluate_results(
     # ground-truth products (not penalized unless --bounded)
     matched_checkpoints = 0
     matched_with_extra_species = 0
+
+    # Balance check over all valid samples
+    balance_steps = 0
+    balance_steps_balanced = 0
+    balance_samples_all_balanced = 0
+    balance_samples = 0
     
     # Per-case statistics
     case_evaluations = []
@@ -646,6 +679,8 @@ def evaluate_results(
         if mechanisms_dir:
             checkpoints = load_checkpoints(mechanisms_dir, case_id)
             mechanism_labels = load_mechanism_labels(mechanisms_dir, case_id)
+        reagents = load_mechanism_reagents(mechanisms_dir, case_id) if mechanisms_dir else []
+        starting_species = prompt_species(item)
 
         num_checkpoints = len(checkpoints) if checkpoints else len(gt_pathway)
         if checkpoints:
@@ -716,6 +751,17 @@ def evaluate_results(
                     matched_checkpoints += 1
                     matched_with_extra_species += bool(m.get("extra_species"))
 
+            balance = check_pathway_balance(
+                starting_species,
+                [get_product_smiles_from_step(step) for step in pred_pathway],
+                reagents,
+            )
+            k_eval["balance"] = balance
+            balance_samples += 1
+            balance_steps += balance["total_steps"]
+            balance_steps_balanced += balance["balanced_steps"]
+            balance_samples_all_balanced += balance["all_balanced"]
+
             # Track exact match
             if comparison["exact_match"]:
                 n_exact_correct += 1
@@ -753,6 +799,10 @@ def evaluate_results(
         "sample_size": sample_size,
         "matched_checkpoints": matched_checkpoints,
         "matched_checkpoints_with_extra_species": matched_with_extra_species,
+        "balance_steps": balance_steps,
+        "balance_steps_balanced": balance_steps_balanced,
+        "balance_samples": balance_samples,
+        "balance_samples_all_balanced": balance_samples_all_balanced,
     }
 
     # Calculate pass@k metrics using unbiased estimator
@@ -892,6 +942,12 @@ def generate_report(evaluations: List[Dict], output_path: str, lenient: bool = T
         report_lines.append(
             f"Matched checkpoints with species beyond ground truth: "
             f"{metrics.get('matched_checkpoints_with_extra_species', 0)}/{metrics.get('matched_checkpoints', 0)}"
+        )
+        report_lines.append(
+            f"Balanced predicted steps (atoms and charge): "
+            f"{metrics.get('balance_steps_balanced', 0)}/{metrics.get('balance_steps', 0)}; "
+            f"samples with every step balanced: "
+            f"{metrics.get('balance_samples_all_balanced', 0)}/{metrics.get('balance_samples', 0)}"
         )
         report_lines.append("")
         
