@@ -87,6 +87,8 @@ def process_split(dataset, system_prompt: str, template_prompt: str, max_steps: 
             "extra_info": {
                 "reaction_id": sample["reaction_id"],
                 "num_steps": num_steps,
+                # Used by rl/chemistry_rewards.py to tell what step 1 forms.
+                "starting_reactants": starting_reactants,
             },
         })
 

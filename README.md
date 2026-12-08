@@ -57,6 +57,16 @@ python rl/export_rl_v6_parquet.py
 bash rl/run_gspo.sh
 ```
 
+The RL reward (`rl/chemistry_rewards.py`, v6) judges each step with the
+evaluation's matching function: every ground-truth step is a checkpoint, and a
+predicted step matches when it contains the step's required species. RL ground
+truth has no labels, so the required species is the largest species a step
+forms (not present before it); step 1 reads the starting reactants from
+`extra_info`, which both export scripts now write. The paper model was trained
+with reward v5, which required each step to equal the ground-truth step as one
+whole SMILES string; set `custom_reward_function.name=compute_score_v5` in
+`rl/run_gspo.sh` to reproduce it.
+
 Use **vLLM 0.14.x** with verl (newer versions can break weight sync).
 
 ## FukuyamaBench construction

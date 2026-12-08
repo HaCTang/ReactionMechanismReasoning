@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -24,14 +25,30 @@ def load_prompts(path: Path) -> tuple[str, str]:
     )
 
 
+def starting_reactants_from_prompt(messages: list) -> str | None:
+    """The Starting Reactants block of a row's user message, if any."""
+    for message in reversed(list(messages)):
+        if message.get("role") == "user":
+            match = re.search(r"Starting Reactants:\s*\n(.+?)\n\s*\n", message.get("content", ""), re.S)
+            return match.group(1).strip() if match else None
+    return None
+
+
 def row_to_record(sample: dict, system_prompt: str, template_prompt: str) -> dict | None:
     if "prompt" in sample and "reward_model" in sample:
+        extra_info = dict(sample.get("extra_info") or {})
+        # rl/chemistry_rewards.py needs the starting reactants to tell what
+        # step 1 forms; verl-ready rows carry them only in the prompt.
+        if not extra_info.get("starting_reactants"):
+            starting = starting_reactants_from_prompt(sample["prompt"])
+            if starting:
+                extra_info["starting_reactants"] = starting
         return {
             "data_source": sample.get("data_source", "flower_rl_v6"),
             "prompt": sample["prompt"],
             "ability": sample.get("ability", "mechanism"),
             "reward_model": sample["reward_model"],
-            "extra_info": sample.get("extra_info", {}),
+            "extra_info": extra_info,
         }
 
     steps = sample.get("steps")
@@ -52,7 +69,7 @@ def row_to_record(sample: dict, system_prompt: str, template_prompt: str) -> dic
         ],
         "ability": "mechanism",
         "reward_model": {"ground_truth": json.dumps(gt)},
-        "extra_info": {"reaction_id": sample.get("reaction_id")},
+        "extra_info": {"reaction_id": sample.get("reaction_id"), "starting_reactants": starting},
     }
 
 
