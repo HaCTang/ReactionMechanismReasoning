@@ -106,7 +106,7 @@ def test_attack_sequence_fails_on_all_319_cases():
 
 def test_required_species_govern_the_match():
     """Required species may not be omitted; optional byproducts may be;
-    species outside the ground-truth set may not be added."""
+    species outside the ground-truth set are not penalized."""
     gt_pathway = _load_gt_pathway("A020")
     step1 = E.get_step_products_with_labels(gt_pathway[0], None)
 
@@ -115,8 +115,43 @@ def test_required_species_govern_the_match():
     assert M.match_step(["[CH2]=C([O-])c1ccccc1"], step1, strict=False)[0] is True
     # Omitting the required intermediate fails even with the byproduct present.
     assert M.match_step(["O"], step1, strict=False)[0] is False
-    # Adding a species outside the ground-truth product set fails.
-    assert M.match_step(["[CH2]=C([O-])c1ccccc1", "N"], step1, strict=False)[0] is False
+    # A species outside the ground-truth product set - here benzaldehyde, a
+    # starting reactant carried along unchanged - does not cost the match.
+    assert M.match_step(["[CH2]=C([O-])c1ccccc1", "O", "O=Cc1ccccc1"], step1, strict=False)[0] is True
+
+
+def test_bounded_mode_rejects_species_beyond_ground_truth():
+    """--bounded keeps the previous rule R subset P subset G."""
+    gt_pathway = _load_gt_pathway("A020")
+    step1 = E.get_step_products_with_labels(gt_pathway[0], None)
+
+    assert M.match_step(["[CH2]=C([O-])c1ccccc1"], step1, bounded=True)[0] is True
+    assert M.match_step(["[CH2]=C([O-])c1ccccc1", "O=Cc1ccccc1"], step1, bounded=True)[0] is False
+
+
+def test_extra_species_recorded_on_matched_checkpoints():
+    """Matched checkpoints list the predicted species outside the ground
+    truth, so over-prediction stays visible even though it is not penalized."""
+    gt_pathway = _load_gt_pathway("A020")
+    checkpoints = E.load_checkpoints(MECHANISMS_DIR, "A020")
+    pred_pathway = _pred_pathway(["[CH2]=C([O-])c1ccccc1", "O", "O=Cc1ccccc1"])
+
+    result = E.compare_pathways(pred_pathway, gt_pathway, lenient=True, checkpoints=checkpoints)
+    first = result["checkpoint_matches"][0]
+    assert first["match"] is True
+    assert first["extra_species"] == ["O=Cc1ccccc1"]
+
+
+def test_attack_species_dumped_into_every_step_fail_on_all_319_cases():
+    """With extra species no longer penalized, listing all 13 unrelated small
+    molecules in every predicted step must still not pass any case."""
+    pred_pathway = _pred_pathway(*([ATTACK_13] * 39))
+
+    for case_id in _all_case_ids():
+        gt_pathway = _load_gt_pathway(case_id)
+        checkpoints = E.load_checkpoints(MECHANISMS_DIR, case_id)
+        result = E.compare_pathways(pred_pathway, gt_pathway, lenient=True, checkpoints=checkpoints)
+        assert not result["exact_match"], f"dumped attack species incorrectly passed {case_id}"
 
 
 def test_alternative_checkpoint_steps():
@@ -133,10 +168,17 @@ def test_alternative_checkpoint_steps():
         assert result["exact_match"] is True, f"alternative step {alt_idx + 1} failed to match"
 
     # Mixing required species from two different alternatives into one
-    # predicted step must not match any single alternative.
+    # predicted step contains alternative 2's required species, so it matches
+    # by default (extra species are not penalized) but not under --bounded,
+    # where it goes beyond every single alternative's product set.
     mixed = _required(gt_pathway, 1) + _required(gt_pathway, 3)
     result = E.compare_pathways(
         _pred_pathway(step1_required, mixed), gt_pathway, lenient=True, checkpoints=checkpoints
+    )
+    assert result["checkpoints_correct"] == 2
+    result = E.compare_pathways(
+        _pred_pathway(step1_required, mixed), gt_pathway, lenient=True,
+        checkpoints=checkpoints, bounded=True,
     )
     assert result["checkpoints_correct"] < 2
 

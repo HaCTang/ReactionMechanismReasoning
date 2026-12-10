@@ -106,8 +106,9 @@ def format_reaction_prompt(template: str, reaction: dict) -> str:
     """
     steps = reaction["steps"]
 
-    # Get starting reactants from first step
-    starting_reactants = steps[0]["reactants"]
+    # Precomputed starting reactants if present (step-1 reactants plus scheme
+    # reactants that enter later; see eval/starting_reactants.py), else step 1.
+    starting_reactants = reaction.get("starting_reactants") or steps[0]["reactants"]
 
     # Format trajectory
     trajectory = format_trajectory(steps)

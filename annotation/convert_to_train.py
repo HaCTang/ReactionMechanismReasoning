@@ -42,7 +42,10 @@ def convert_annotation_to_messages(
     if not steps:
         return None
 
-    starting_reactants = steps[0]["reactants"]
+    # Records with a reaction scheme carry precomputed starting_reactants
+    # (step-1 reactants plus scheme reactants that enter later); see
+    # eval/starting_reactants.py. Others (e.g. Flower) use step 1 as is.
+    starting_reactants = annotation.get("starting_reactants") or steps[0]["reactants"]
 
     # Format conditions
     conditions = annotation.get("conditions", [])

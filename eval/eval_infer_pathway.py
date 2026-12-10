@@ -20,12 +20,23 @@ Checkpoint-based evaluation:
 Label-aware matching (see matching.py):
 - A checkpoint's ground truth for a step is the full product set G, each
   species carrying a label from mechanism.json (intermediate/product/leaving/...)
-- A prediction matches a step iff R subset-or-equal P subset-or-equal G, where
-  R (the required species) is: all "intermediate"-labeled species, else all
-  "product"-labeled species, else the single largest species by heavy-atom
-  count. This is stricter than "any nonempty subset of G" - a prediction that
-  reproduces only a byproduct (e.g. a leaving group) does not match.
+- A prediction matches a step iff R subset-or-equal P, where R (the required
+  species) is: all "intermediate"-labeled species, else all "product"-labeled
+  species, else the single largest species by heavy-atom count. A prediction
+  that reproduces only a byproduct (e.g. a leaving group) does not match.
+- Species predicted beyond G (spectators carried along, extra byproducts) are
+  not penalized. Matched checkpoints record them as "extra_species" and the
+  report counts them; mass/charge balance is a separate check.
+- --bounded restores the previous rule R subset-or-equal P subset-or-equal G,
+  for comparison with earlier results.
 - --strict disables label logic and instead requires P == G exactly.
+
+Balance check (see balance.py), reported separately from matching:
+- Every predicted step is checked for atom (hydrogen included) and charge
+  conservation. Its reactants are inferred from the species available at
+  that point: the prompt's starting reactants plus unconsumed earlier
+  products, and the reagents the conditions text names (taken from
+  mechanism.json, never used up).
 """
 
 import os
@@ -37,7 +48,8 @@ import math
 from typing import Dict, Optional, List, Tuple
 from datetime import datetime
 
-from matching import match_step
+from balance import check_pathway_balance, external_reagents
+from matching import canonicalize_smiles_set, match_step
 
 
 def pass_at_k(n: int, c: int, k: int) -> float:
@@ -267,6 +279,25 @@ def load_mechanism_labels(mechanisms_dir: str, case_id: str) -> Optional[Dict[st
     return result
 
 
+def load_mechanism_reagents(mechanisms_dir: str, case_id: str) -> List[str]:
+    """Reagents of a case that the prompt names only in the conditions text,
+    for the balance check (see balance.external_reagents)."""
+    mechanism_path = os.path.join(mechanisms_dir, case_id, "mechanism.json")
+    if not os.path.exists(mechanism_path):
+        return []
+    with open(mechanism_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+    return external_reagents(data.get("mechanism", []))
+
+
+def prompt_species(item: Dict) -> List[str]:
+    """Species the prompt's Starting Reactants listed: step-1 reactants plus,
+    for runs with the full starting reactants, the species added to them."""
+    species = list(item.get("starting_reactants", []))
+    species += [a["smiles"] for a in item.get("added_starting_species", []) if a.get("smiles")]
+    return species
+
+
 def get_step_products_with_labels(
     gt_step: Dict,
     mechanism_labels: Optional[Dict[str, List[Dict]]]
@@ -295,7 +326,8 @@ def get_step_products_with_labels(
 def compare_step_products(
     pred_products: List[str],
     gt_products: List[Dict],
-    lenient: bool = True
+    lenient: bool = True,
+    bounded: bool = False,
 ) -> Tuple[bool, str]:
     """
     Compare predicted products with a ground-truth step's labeled products.
@@ -307,14 +339,20 @@ def compare_step_products(
                      get_step_products_with_labels).
         lenient: If True, use label-aware matching: a prediction is correct
                  if it contains at least the required species (see
-                 matching.select_required_species) and nothing outside the
-                 ground-truth product set. If False, require exact
+                 matching.select_required_species). If False, require exact
                  product-set equality (--strict), ignoring labels.
+        bounded: With lenient=True, also reject predictions containing
+                 species outside the ground-truth product set (--bounded).
 
     Returns:
         Tuple of (is_match, error_type)
     """
-    return match_step(pred_products, gt_products, strict=not lenient)
+    return match_step(pred_products, gt_products, strict=not lenient, bounded=bounded)
+
+
+def extra_species(pred_products: List[str], gt_products: List[str]) -> List[str]:
+    """Canonical predicted species that are not among the ground-truth products."""
+    return sorted(canonicalize_smiles_set(pred_products) - canonicalize_smiles_set(gt_products))
 
 
 def compare_pathways(
@@ -323,6 +361,7 @@ def compare_pathways(
     lenient: bool = True,
     checkpoints: Optional[List[List[int]]] = None,
     mechanism_labels: Optional[Dict[str, List[Dict]]] = None,
+    bounded: bool = False,
 ) -> Dict:
     """
     Compare predicted pathway with ground truth pathway.
@@ -330,11 +369,13 @@ def compare_pathways(
     Args:
         pred_pathway: List of predicted step dictionaries
         gt_pathway: List of ground truth step dictionaries
-        lenient: If True, use label-aware matching (R subset P subset G);
-                 if False, require exact product-set equality (--strict)
+        lenient: If True, use label-aware matching (R subset P; with
+                 bounded=True also P subset G); if False, require exact
+                 product-set equality (--strict)
         checkpoints: Optional list of checkpoints from ckpt.txt.
                     Each checkpoint is a list of equivalent step IDs.
         mechanism_labels: Optional fallback label lookup (see load_mechanism_labels)
+        bounded: Reject predicted species outside the ground-truth products (--bounded)
 
     Returns:
         Dictionary with comparison metrics
@@ -361,7 +402,7 @@ def compare_pathways(
     # Use checkpoint-based evaluation if checkpoints are provided
     if checkpoints:
         return compare_pathways_with_checkpoints(
-            pred_pathway, gt_pathway, checkpoints, lenient, mechanism_labels
+            pred_pathway, gt_pathway, checkpoints, lenient, mechanism_labels, bounded
         )
     
     # Fallback to step-by-step evaluation
@@ -389,14 +430,17 @@ def compare_pathways(
             gt_products = gt_pathway[i].get("products", [])
             gt_products_labeled = get_step_products_with_labels(gt_pathway[i], mechanism_labels)
 
-            is_match, error_type = compare_step_products(pred_products, gt_products_labeled, lenient)
+            is_match, error_type = compare_step_products(
+                pred_products, gt_products_labeled, lenient, bounded
+            )
 
             step_matches.append({
                 "step": i + 1,
                 "match": is_match,
                 "error": error_type,
                 "pred_products": pred_products,
-                "gt_products": gt_products
+                "gt_products": gt_products,
+                "extra_species": extra_species(pred_products, gt_products) if is_match else [],
             })
             
             if is_match:
@@ -426,6 +470,7 @@ def compare_pathways_with_checkpoints(
     checkpoints: List[List[int]],
     lenient: bool = True,
     mechanism_labels: Optional[Dict[str, List[Dict]]] = None,
+    bounded: bool = False,
 ) -> Dict:
     """
     Compare predicted pathway with ground truth using checkpoint-based evaluation.
@@ -441,9 +486,11 @@ def compare_pathways_with_checkpoints(
         pred_pathway: List of predicted step dictionaries
         gt_pathway: List of ground truth step dictionaries
         checkpoints: List of checkpoints, each containing equivalent step IDs
-        lenient: If True, use label-aware matching (R subset P subset G);
-                 if False, require exact product-set equality (--strict)
+        lenient: If True, use label-aware matching (R subset P; with
+                 bounded=True also P subset G); if False, require exact
+                 product-set equality (--strict)
         mechanism_labels: Optional fallback label lookup (see load_mechanism_labels)
+        bounded: Reject predicted species outside the ground-truth products (--bounded)
 
     Returns:
         Dictionary with comparison metrics
@@ -478,7 +525,9 @@ def compare_pathways_with_checkpoints(
             
             # Check if this predicted step matches any equivalent GT step
             for gt_step_id, gt_products in zip(ckpt_step_ids, possible_products_list):
-                is_match, error_type = compare_step_products(pred_products, gt_products, lenient)
+                is_match, error_type = compare_step_products(
+                    pred_products, gt_products, lenient, bounded
+                )
                 
                 if is_match:
                     ckpt_match["match"] = True
@@ -486,6 +535,9 @@ def compare_pathways_with_checkpoints(
                     ckpt_match["matched_gt_step"] = gt_step_id
                     ckpt_match["pred_products"] = pred_products
                     ckpt_match["gt_products"] = [p["smiles"] for p in gt_products]
+                    ckpt_match["extra_species"] = extra_species(
+                        pred_products, ckpt_match["gt_products"]
+                    )
                     checkpoints_correct += 1
                     found = True
                     pred_idx += 1  # Move to next predicted step
@@ -569,16 +621,18 @@ def evaluate_results(
     result_data: Dict, 
     lenient: bool = True,
     mechanisms_dir: Optional[str] = None,
-    top_k_values: List[int] = None
+    top_k_values: List[int] = None,
+    bounded: bool = False,
 ) -> Dict:
     """
     Evaluate inference results for a single model with top-K metrics.
     
     Args:
         result_data: Dictionary containing model results
-        lenient: If True, allow subset matching for products
+        lenient: If True, use label-aware matching (see matching.match_step)
         mechanisms_dir: Path to mechanisms directory for loading checkpoints
         top_k_values: List of K values for top-K accuracy (default: [1, 3, 5, 8])
+        bounded: Reject predicted species outside the ground-truth products (--bounded)
     
     Returns:
         Dictionary with evaluation metrics
@@ -597,6 +651,17 @@ def evaluate_results(
     # Error categories
     extraction_errors = 0
     api_errors = 0
+
+    # Matched checkpoints, and how many of them carry species outside the
+    # ground-truth products (not penalized unless --bounded)
+    matched_checkpoints = 0
+    matched_with_extra_species = 0
+
+    # Balance check over all valid samples
+    balance_steps = 0
+    balance_steps_balanced = 0
+    balance_samples_all_balanced = 0
+    balance_samples = 0
     
     # Per-case statistics
     case_evaluations = []
@@ -614,6 +679,8 @@ def evaluate_results(
         if mechanisms_dir:
             checkpoints = load_checkpoints(mechanisms_dir, case_id)
             mechanism_labels = load_mechanism_labels(mechanisms_dir, case_id)
+        reagents = load_mechanism_reagents(mechanisms_dir, case_id) if mechanisms_dir else []
+        starting_species = prompt_species(item)
 
         num_checkpoints = len(checkpoints) if checkpoints else len(gt_pathway)
         if checkpoints:
@@ -675,8 +742,25 @@ def evaluate_results(
             n_valid += 1
 
             # Compare pathways with checkpoints
-            comparison = compare_pathways(pred_pathway, gt_pathway, lenient, checkpoints, mechanism_labels)
+            comparison = compare_pathways(
+                pred_pathway, gt_pathway, lenient, checkpoints, mechanism_labels, bounded
+            )
             k_eval["pathway_comparison"] = comparison
+            for m in comparison.get("checkpoint_matches", []):
+                if m.get("match"):
+                    matched_checkpoints += 1
+                    matched_with_extra_species += bool(m.get("extra_species"))
+
+            balance = check_pathway_balance(
+                starting_species,
+                [get_product_smiles_from_step(step) for step in pred_pathway],
+                reagents,
+            )
+            k_eval["balance"] = balance
+            balance_samples += 1
+            balance_steps += balance["total_steps"]
+            balance_steps_balanced += balance["balanced_steps"]
+            balance_samples_all_balanced += balance["all_balanced"]
 
             # Track exact match
             if comparison["exact_match"]:
@@ -713,6 +797,12 @@ def evaluate_results(
         "total_cases": total_cases,
         "cases_with_checkpoints": cases_with_checkpoints,
         "sample_size": sample_size,
+        "matched_checkpoints": matched_checkpoints,
+        "matched_checkpoints_with_extra_species": matched_with_extra_species,
+        "balance_steps": balance_steps,
+        "balance_steps_balanced": balance_steps_balanced,
+        "balance_samples": balance_samples,
+        "balance_samples_all_balanced": balance_samples_all_balanced,
     }
 
     # Calculate pass@k metrics using unbiased estimator
@@ -760,14 +850,19 @@ def evaluate_results(
 
 
 def generate_report(evaluations: List[Dict], output_path: str, lenient: bool = True, 
-                    top_k_values: List[int] = None):
+                    top_k_values: List[int] = None, bounded: bool = False):
     """Generate evaluation report and save to file."""
     
     if top_k_values is None:
         top_k_values = [1, 3, 5, 8]
     
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    match_mode = "Label-aware (required species subset)" if lenient else "Strict (exact match required)"
+    if not lenient:
+        match_mode = "Strict (exact match required)"
+    elif bounded:
+        match_mode = "Label-aware, bounded (required species subset, no species beyond ground truth)"
+    else:
+        match_mode = "Label-aware (required species subset; extra species not penalized)"
     
     report_lines = [
         "=" * 100,
@@ -844,6 +939,16 @@ def generate_report(evaluations: List[Dict], output_path: str, lenient: bool = T
         report_lines.append(f"Sample Size: {sample_size}")
         report_lines.append(f"Total Cases: {metrics['total_cases']}")
         report_lines.append(f"Cases with Checkpoints: {metrics.get('cases_with_checkpoints', 0)}")
+        report_lines.append(
+            f"Matched checkpoints with species beyond ground truth: "
+            f"{metrics.get('matched_checkpoints_with_extra_species', 0)}/{metrics.get('matched_checkpoints', 0)}"
+        )
+        report_lines.append(
+            f"Balanced predicted steps (atoms and charge): "
+            f"{metrics.get('balance_steps_balanced', 0)}/{metrics.get('balance_steps', 0)}; "
+            f"samples with every step balanced: "
+            f"{metrics.get('balance_samples_all_balanced', 0)}/{metrics.get('balance_samples', 0)}"
+        )
         report_lines.append("")
         
         # pass@k metrics table
@@ -993,8 +1098,15 @@ def main():
              "ground-truth product set exactly, ignoring labels). Default is "
              "label-aware matching: required species (intermediate > product > "
              "largest-by-heavy-atom-count fallback) must be a subset of the "
-             "prediction, and the prediction must not go beyond the ground-truth "
-             "product set."
+             "prediction; extra predicted species are not penalized."
+    )
+    parser.add_argument(
+        "--bounded",
+        action="store_true",
+        help="Use the previous label-aware rule, which also rejects a prediction "
+             "containing any species outside the ground-truth product set "
+             "(R subset P subset G). Use it to compare with results scored under "
+             "that rule. Ignored with --strict."
     )
     parser.add_argument(
         "--no_checkpoints",
@@ -1066,9 +1178,12 @@ def main():
     
     # Determine matching mode
     lenient = not args.strict
-    if lenient:
+    if lenient and args.bounded:
+        print("Using bounded label-aware matching mode (required species must be a subset "
+              "of the prediction, which must not go beyond the ground-truth products)")
+    elif lenient:
         print("Using label-aware matching mode (required species must be a subset of "
-              "the prediction, which must not go beyond the ground-truth products)")
+              "the prediction; extra species are not penalized)")
     else:
         print("Using strict matching mode (exact product match required)")
     
@@ -1095,13 +1210,13 @@ def main():
         sample_size = result_data.get('sample_size', result_data.get('top_k', 1))
         print(f"\nEvaluating: {model_name} (prefix: {file_prefix}, sample_size: {sample_size})...")
         
-        eval_result = evaluate_results(result_data, lenient, mechanisms_dir, args.top_k)
+        eval_result = evaluate_results(result_data, lenient, mechanisms_dir, args.top_k, args.bounded)
         evaluations.append(eval_result)
     
     os.makedirs(os.path.dirname(args.output_path), exist_ok=True)
     
     print("\nGenerating report...")
-    generate_report(evaluations, args.output_path, lenient, args.top_k)
+    generate_report(evaluations, args.output_path, lenient, args.top_k, args.bounded)
     print(f"\nReport saved to: {args.output_path}")
     
     if args.save_detailed:

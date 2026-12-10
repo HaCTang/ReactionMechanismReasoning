@@ -24,7 +24,9 @@ from pathlib import Path
 from rdkit import RDLogger
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.append(str(Path(__file__).resolve().parents[1] / "eval"))
 from fingerprint_similarity_analysis import mol_from_smiles  # noqa: E402
+from starting_reactants import build_starting_reactants  # noqa: E402
 from generate_art_augmented import (  # noqa: E402
     load_benchmark_fps,
     traj_fingerprint,
@@ -47,6 +49,15 @@ def steps_valid(steps: list[dict]) -> bool:
                 if mol_from_smiles(p) is None:
                     return False
     return True
+
+
+def scheme_starting_reactants(case: dict, steps: list[dict]) -> str:
+    """Step-1 reactants plus the reaction-scheme reactants they leave out, the
+    same rule as the FukuyamaBench prompt (see eval/starting_reactants.py)."""
+    starting, _, _ = build_starting_reactants(
+        steps[0]["reactants"], case.get("reactions", []), case.get("mechanism", [])
+    )
+    return starting
 
 
 def load_ome_silver(sources: Path) -> list[dict]:
@@ -82,6 +93,7 @@ def load_ome_silver(sources: Path) -> list[dict]:
             "level": case.get("level", ""),
             "reaction_types": types,
             "conditions": conds,
+            "starting_reactants": scheme_starting_reactants(case, steps),
             "steps": steps,
         })
     return out
@@ -117,6 +129,7 @@ def load_humanbenchmark(sources: Path) -> list[dict]:
             "source": "human_benchmark",
             "reaction_types": [],
             "conditions": conds,
+            "starting_reactants": scheme_starting_reactants(case, steps),
             "steps": steps,
         })
     return out

@@ -18,6 +18,10 @@ Exact match pass@1 / 3 / 5 / 8 (%), re-scored on 2026-11-28 from these files
 | GSPO v6 ep3 | B | 2.6 / 3.5 / 4.1 / 4.6 | 1.5 / 2.1 / 2.5 / 3.1 |
 | GSPO v6 ep3 | C | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
 
+"Current" used the matching rule that also rejected any predicted species outside a step's
+ground-truth products; `--bounded` reproduces it. Under the present default, which ignores such
+extra species, all six rows are unchanged; any-checkpoint pass@1 rises by up to 1.9 points.
+
 **Not the same inference setup:** the base outputs came from the SiliconFlow API model
 `Qwen/Qwen3-30B-A3B` (code limit 32768 tokens, thinking not explicitly disabled). The SFT and GSPO
 outputs came from local vLLM (limit 14000 tokens, thinking disabled). SFT started from

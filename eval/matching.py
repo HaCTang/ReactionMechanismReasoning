@@ -19,10 +19,18 @@ R (the chemically meaningful species the model must have predicted):
 
 A prediction P (a set of predicted product SMILES) matches the step iff
 
-    R subset-or-equal P subset-or-equal G
+    R subset-or-equal P
 
-using RDKit-canonicalized molecular structures. Strict mode ignores labels
-entirely and requires P == G exactly (full product-set equality).
+using RDKit-canonicalized molecular structures. Species predicted beyond the
+ground-truth products G (spectators carried along, extra byproducts) are not
+penalized; mass and charge balance is meant to be checked separately, not
+folded into step matching.
+
+Two other modes are kept for comparison with earlier results:
+
+    bounded: R subset-or-equal P subset-or-equal G (the previous default,
+             which also rejects any species outside G).
+    strict:  P == G exactly, labels ignored.
 """
 
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -107,6 +115,7 @@ def match_step(
     pred_products: Sequence[str],
     gt_products: List[Dict],
     strict: bool = False,
+    bounded: bool = False,
 ) -> Tuple[bool, Optional[str]]:
     """
     Check whether predicted products satisfy a single ground-truth step.
@@ -117,8 +126,10 @@ def match_step(
                      {"smiles": str, "label": Optional[str]} dicts.
         strict: If True, require the predicted product set to equal G
                 exactly (full product-set equality; labels are ignored).
-                If False, require R subset-or-equal P subset-or-equal G,
-                where R is selected by select_required_species(gt_products).
+                If False, require R subset-or-equal P, where R is selected
+                by select_required_species(gt_products).
+        bounded: With strict=False, additionally require P subset-or-equal G
+                 (the previous default rule).
 
     Returns:
         (is_match, error_type). error_type is None on success.
@@ -140,7 +151,7 @@ def match_step(
     if strict:
         return False, "strict_mismatch"
 
-    if not pred_canon.issubset(gt_canon):
+    if bounded and not pred_canon.issubset(gt_canon):
         if gt_canon.issubset(pred_canon):
             return False, "superset_match"
         if pred_canon & gt_canon:

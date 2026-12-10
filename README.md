@@ -57,6 +57,16 @@ python rl/export_rl_v6_parquet.py
 bash rl/run_gspo.sh
 ```
 
+The RL reward (`rl/chemistry_rewards.py`, v6) judges each step with the
+evaluation's matching function: every ground-truth step is a checkpoint, and a
+predicted step matches when it contains the step's required species. RL ground
+truth has no labels, so the required species is the largest species a step
+forms (not present before it); step 1 reads the starting reactants from
+`extra_info`, which both export scripts now write. The paper model was trained
+with reward v5, which required each step to equal the ground-truth step as one
+whole SMILES string; set `custom_reward_function.name=compute_score_v5` in
+`rl/run_gspo.sh` to reproduce it.
+
 Use **vLLM 0.14.x** with verl (newer versions can break weight sync).
 
 ## FukuyamaBench construction
@@ -90,15 +100,46 @@ python eval/eval_infer_pathway.py \
   --result_file outputs/eval/pathway/<result>.json
 ```
 
+**Starting reactants in the prompt.** By default (`--starting_reactants all`) the
+prompt lists the step-1 reactants plus the reactants of the reaction scheme
+(`reactions[].reactants` in `mechanism.json`) that they leave out, e.g. the
+benzaldehyde of A020, which the mechanism only consumes in step 2. Reactions
+run in consecutive segments add each segment's missing substrates in turn;
+products of an earlier segment are never added, so no intermediate leaks into
+the prompt. Reagents stay in the conditions text. Added species are written as
+the mechanism draws them, without atom maps (the evaluator strips maps, so
+scoring is unaffected). The rule lives in `eval/starting_reactants.py` and is
+shared with `data_prep/build_training_dataset.py`, so training records that
+have a reaction scheme get the same Starting Reactants. The original prompt
+showed step-1 reactants only,
+which left a later substrate out of 62 of the 319 cases (19%); base, SFT HQ and
+GSPO v6 solve none of them in any of 8 samples. All results under `results/`
+and in the paper used that prompt. Pass `--starting_reactants step1` to
+reproduce them. Runs with the default prompt carry an `allsr` tag in their file
+names.
+
 Checkpoint matching is label-aware: a predicted step matches a ground-truth
 step iff it contains at least the step's *required* species (its
 `intermediate`-labeled products, or `product`-labeled if none, or its
-largest product by heavy-atom count as a last resort) and nothing outside
-the step's full product set. Pass `--strict` to instead require exact
-product-set equality, ignoring labels. See `eval/matching.py`.
+largest product by heavy-atom count as a last resort). Other predicted
+species, such as a starting reactant carried along unchanged, are not
+penalized; the report counts matched checkpoints that have them, and mass and
+charge balance is a separate question from step matching. Pass `--bounded` for
+the earlier rule, which also rejected any species outside the step's full
+product set, or `--strict` to require exact product-set equality, ignoring
+labels. See `eval/matching.py`.
+
+The report also checks, separately from matching, whether each predicted step
+conserves atoms (hydrogen included) and charge. A step lists only its products,
+so its reactants are inferred: some subset of the species available at that
+point (the prompt's starting reactants plus earlier products not yet consumed,
+and, without being used up, the reagents the conditions text names, taken from
+`mechanism.json`) must have the same formula and charge as the products. The
+reference pathways pass this check in 1947 of 1997 steps; the rest are steps the
+data itself leaves unbalanced or unparsable. See `eval/balance.py`.
 
 ```bash
-python -m pytest eval/test_matching.py -v
+python -m pytest eval/test_matching.py eval/test_balance.py -v
 ```
 
 Primary metric: unbiased exact-match **pass@1**.
