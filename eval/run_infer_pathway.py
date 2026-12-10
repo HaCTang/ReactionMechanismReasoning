@@ -78,7 +78,16 @@ VLLM_CONFIG = {
     "model": None,
     "api_key": "token-abc123",  # vLLM default, can be overridden
     "max_tokens": 14000,        # max response tokens; increase to reduce extraction errors
+    "enable_thinking": False,   # Qwen3 hybrid models: think before answering (--enable_thinking)
+    "top_p": None,              # None = server default
+    "top_k": None,              # None = server default
+    "save_reasoning": False,    # keep the thinking text in the output file (large)
 }
+
+# Sampling protocol. By default the first sample is greedy and the rest use
+# --temperature; --no_greedy_first samples all of them at --temperature, which
+# thinking models need (greedy decoding makes them loop).
+SAMPLING = {"greedy_first": True}
 
 MODEL_ALIASES = {
     "gemini": "Gemini-3.0-Pro",
@@ -417,8 +426,13 @@ def call_vllm_api(system_prompt: str, user_prompt: str, config: Dict, temperatur
         base_url=config["base_url"]
     )
 
-    # Always disable thinking mode for vLLM (Qwen3 models emit <think> tags otherwise)
-    extra_body = {"chat_template_kwargs": {"enable_thinking": False}}
+    thinking = bool(config.get("enable_thinking"))
+    extra_body = {"chat_template_kwargs": {"enable_thinking": thinking}}
+    if config.get("top_k") is not None:
+        extra_body["top_k"] = config["top_k"]
+    sampling = {}
+    if config.get("top_p") is not None:
+        sampling["top_p"] = config["top_p"]
 
     response = client.chat.completions.create(
         model=config["model"],
@@ -428,7 +442,8 @@ def call_vllm_api(system_prompt: str, user_prompt: str, config: Dict, temperatur
         ],
         max_tokens=config.get("max_tokens", 14000),
         temperature=temperature,
-        extra_body=extra_body
+        extra_body=extra_body,
+        **sampling
     )
 
     # Extract usage info
@@ -440,7 +455,25 @@ def call_vllm_api(system_prompt: str, user_prompt: str, config: Dict, temperatur
             "total_tokens": response.usage.total_tokens
         }
 
-    text = response.choices[0].message.content or ""
+    choice = response.choices[0]
+    text = choice.message.content or ""
+    if usage is None:
+        usage = {}
+    usage["finish_reason"] = choice.finish_reason
+    # With a vLLM reasoning parser the thinking text arrives apart from the answer.
+    reasoning = getattr(choice.message, "reasoning_content", None) or getattr(choice.message, "reasoning", None) or ""
+    # Without one it stays in the content: "<think>...</think>answer", or only
+    # "...</think>answer" when the chat template opens the block itself.
+    if "</think>" in text:
+        head, _, text = text.rpartition("</think>")
+        reasoning = reasoning or head.replace("<think>", "", 1)
+        text = text.lstrip()
+    elif thinking and choice.finish_reason == "length" and not reasoning:
+        # Cut off while still thinking: there is no answer to score.
+        reasoning, text = text, ""
+    usage["reasoning_chars"] = len(reasoning)
+    if config.get("save_reasoning") and reasoning:
+        usage["reasoning"] = reasoning
     # Strip <think> blocks — Qwen3 emits these even with enable_thinking=False
     if "<think>" in text:
         import re
@@ -565,7 +598,7 @@ def process_single_sample_topk(
 
     for k in range(sample_size):
         # Use temperature=0 for k=0 (greedy), higher temperature for diversity
-        temp = 0.0 if k == 0 else temperature
+        temp = 0.0 if k == 0 and SAMPLING["greedy_first"] else temperature
 
         response, error, usage = call_model(model_name, system_prompt, user_prompt, temp)
 
@@ -576,6 +609,13 @@ def process_single_sample_topk(
             "error": error
         }
         if usage:
+            usage = dict(usage)
+            reasoning = usage.pop("reasoning", None)
+            if reasoning:
+                pred_data["reasoning"] = reasoning
+            finish = usage.pop("finish_reason", None)
+            if finish:
+                pred_data["finish_reason"] = finish
             pred_data["usage"] = usage
         predictions.append(pred_data)
 
@@ -846,9 +886,12 @@ def save_results(results: List[Dict], output_dir: str, model_name: str,
         "prefix": prefix,
         "sample_size": sample_size,
         "temperature": temperature,
+        "sampling": dict(SAMPLING),
         "total_samples": len(results),
         "results": results
     }
+    if model_name == "vllm":
+        output_data["vllm"] = {k: v for k, v in VLLM_CONFIG.items() if k != "api_key"}
 
     with open(output_file, 'w', encoding='utf-8') as f:
         json.dump(output_data, f, indent=2, ensure_ascii=False)
@@ -971,6 +1014,34 @@ def main():
         help="Max response tokens for vLLM (default: 14000). Increase to reduce extraction errors."
     )
     parser.add_argument(
+        "--enable_thinking",
+        action="store_true",
+        help="vLLM only: turn on Qwen3 thinking mode (chat_template_kwargs.enable_thinking). "
+             "Thinking-only models think regardless; this flag then only labels the run."
+    )
+    parser.add_argument(
+        "--top_p",
+        type=float,
+        default=None,
+        help="vLLM only: nucleus sampling top_p (default: server default)"
+    )
+    parser.add_argument(
+        "--top_k",
+        type=int,
+        default=None,
+        help="vLLM only: top_k (default: server default)"
+    )
+    parser.add_argument(
+        "--no_greedy_first",
+        action="store_true",
+        help="Sample every response at --temperature. By default the first one is greedy."
+    )
+    parser.add_argument(
+        "--save_reasoning",
+        action="store_true",
+        help="vLLM only: store the thinking text of each response in the output file"
+    )
+    parser.add_argument(
         "--tag",
         type=str,
         default=None,
@@ -1004,6 +1075,11 @@ def main():
         VLLM_CONFIG["model"] = args.vllm_model or "default"
         VLLM_CONFIG["api_key"] = args.vllm_api_key
         VLLM_CONFIG["max_tokens"] = args.max_tokens
+        VLLM_CONFIG["enable_thinking"] = args.enable_thinking
+        VLLM_CONFIG["top_p"] = args.top_p
+        VLLM_CONFIG["top_k"] = args.top_k
+        VLLM_CONFIG["save_reasoning"] = args.save_reasoning
+    SAMPLING["greedy_first"] = not args.no_greedy_first
     
     # Get script directory for relative paths
     script_dir = os.path.dirname(os.path.abspath(__file__))
